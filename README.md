@@ -20,4 +20,4 @@ Styles and animations live in `src/styles.css`.
 
 Push to `main`. The workflow in `.github/workflows/static.yml` builds the React app
 and publishes `dist/` to the `served-page` branch, which GitHub Pages serves
-(the existing setup from the Vue era). It uses the repository `PAT` secret.
+(the existing setup from the Vue era). It uses the workflow `GITHUB_TOKEN`.
