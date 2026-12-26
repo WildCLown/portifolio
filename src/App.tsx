@@ -355,11 +355,11 @@ export default function App() {
             </ul>
           </div>
           <figure className="hero-card">
-            <img src="https://avatars.githubusercontent.com/u/32888444?v=4" alt="Gabriel Teixeira" width="460" height="460" />
+            <img src={`${import.meta.env.BASE_URL}gabriel.jpg`} alt={t('Gabriel Teixeira in London Chinatown', 'Gabriel Teixeira na Chinatown de Londres')} width="900" height="1200" />
             <figcaption>
               <strong>Gabriel Teixeira</strong>
               <span>{t('This page is a living resume. It changes as the work does.', 'Esta página é um resume vivo. Ela muda conforme o trabalho muda.')}</span>
-              <small>{t('Updated December 2026', 'Atualizado em dezembro de 2026')}</small>
+              <small>{t('London · December 2026', 'Londres · dezembro de 2026')}</small>
             </figcaption>
           </figure>
         </section>
