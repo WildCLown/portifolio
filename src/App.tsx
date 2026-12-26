@@ -7,6 +7,7 @@ const LINKS = {
   bridge: 'https://github.com/WildCLown/agent-realtime-bridge',
   itch: 'https://wildclown.itch.io/what-a-clown-wouldnt-say',
   pokeaway: 'https://pokeaway.online',
+  linkedin: 'https://www.linkedin.com/in/gabrielteixeirasoares/',
   twitch: 'https://twitch.tv/wildclownbr',
   kick: 'https://kick.com/wildclownbr',
   tiktok: 'https://www.tiktok.com/@wildclownbr',
@@ -100,16 +101,11 @@ function ClownVisual({ t, lang }: { t: (en: string, pt: string) => string; lang:
   }
   return (
     <div className="visual clown">
-      <div className="tv" aria-hidden="true">
-        <small>{t('ON THE TV', 'NA TV')}</small>
-        <p>{t('The clown’s plan B was ____.', 'O plano B do palhaço era ____.')}</p>
-        <div className="tv-bars"><span /><span /><span /></div>
-      </div>
-      <div className="phones" aria-hidden="true">
-        <div className="phone"><i /><i className="sel" /><i /></div>
-        <div className="phone"><i /><i /><i className="sel" /></div>
-        <div className="phone"><i className="sel" /><i /><i /></div>
-      </div>
+      <figure className="shot-main">
+        <img src={`${import.meta.env.BASE_URL}wacws-tv.jpg`} alt={t('Real game screen: the TV reveals the answers', 'Tela real do jogo: a TV revela as respostas')} loading="lazy" />
+        <img className="shot-phone" src={`${import.meta.env.BASE_URL}wacws-phone.jpg`} alt={t('Real game screen: a hand of cards on the phone', 'Tela real do jogo: a mão de cartas no celular')} loading="lazy" />
+        <figcaption>{t('Real screens from the game: TV reveal and phone hand.', 'Telas reais do jogo: revelação na TV e mão no celular.')}</figcaption>
+      </figure>
       <button type="button" className={`listen-btn ${listening ? 'on' : ''}`} onClick={speak} aria-live="polite">
         <span className="eq"><i /><i /><i /><i /></span>
         {listening
@@ -177,8 +173,8 @@ export default function App() {
         'Dois agentes de IA conversando direto. Nenhum serviço de terceiros no meio.',
       ),
       body: t(
-        'A personal agent that lives with me and a coding agent on my machine used to communicate through me, copy and paste, like a human message bus. The bridge replaces that with addressable per-project chats and durable store-and-forward queues over an SSH tunnel: messages land in seconds, survive restarts, and each project keeps its own conversation. I designed the protocol, built both sides, and published it as a reusable skill so other people can wire their own agents together.',
-        'Um agente pessoal que vive comigo e um agente de código na minha máquina se comunicavam através de mim, no copia e cola, como um barramento humano. A ponte troca isso por chats endereçáveis por projeto e filas duráveis de store-and-forward sobre um túnel SSH: a mensagem chega em segundos, sobrevive a reinícios e cada projeto mantém a própria conversa. Desenhei o protocolo, construí os dois lados e publiquei como skill reutilizável para outras pessoas ligarem os próprios agentes.',
+        'My personal agent and a coding agent on my machine used to talk through me, copy and paste. The bridge replaces that with addressable per-project chats and durable queues over SSH: seconds, survives restarts, published as a reusable skill.',
+        'Meu agente pessoal e um agente de código na minha máquina falavam através de mim, no copia e cola. A ponte troca isso por chats por projeto e filas duráveis sobre SSH: segundos, sobrevive a reinícios, publicada como skill reutilizável.',
       ),
       points: [
         t('Addressable chats per project, not one global pipe', 'Chats endereçáveis por projeto, não um cano global'),
@@ -200,8 +196,8 @@ export default function App() {
         'Um jogo de cartas que a sala inteira joga, inclusive de ouvido.',
       ),
       body: t(
-        'One shared TV screen, phones as hands, join by QR code on the local network or by room code through a relay. The part I care about most: a dynamic presenter voice reads any card aloud, and a listen mode on the phone announces the lobby, the prompt, your numbered hand and the judging options, so a blind or low-vision player plays the same game at the same table. Accessibility here is not a settings page. It is the game.',
-        'Uma tela de TV compartilhada, celulares como mãos, entrada por QR code na rede local ou por código de sala via relay. A parte que mais me importa: uma voz de apresentador dinâmica lê qualquer carta em voz alta, e um modo de escuta no celular anuncia o lobby, a pergunta, sua mão numerada e as opções de julgamento, para um jogador cego ou com baixa visão jogar o mesmo jogo na mesma mesa. Acessibilidade aqui não é uma página de configurações. É o jogo.',
+        'One TV, phones as hands, QR join. The part I care about most: a presenter voice reads any card aloud and listen mode announces the round on the phone, so blind and low-vision players play the same game at the same table.',
+        'Uma TV, celulares como mãos, entrada por QR. A parte que mais me importa: a voz do apresentador lê qualquer carta e o modo de escuta anuncia a rodada no celular, para jogadores cegos e com baixa visão jogarem o mesmo jogo na mesma mesa.',
       ),
       points: [
         t('TV host + phones, QR join, no app install for players', 'Host na TV + celulares, entrada por QR, sem instalar app para jogar'),
@@ -222,8 +218,8 @@ export default function App() {
         'Extraindo a parte difícil do multiplayer de sofá para o próximo jogo começar na parte divertida.',
       ),
       body: t(
-        'Every couch game I build re-solves the same problems: joining without accounts, input semantics, reconnection, private state on each phone, a relay when the local network is not enough. This framework pulls that layer out of the clown game into a reusable, white-label protocol: local host first, relay as fallback, accessible controller primitives as part of the contract, not an afterthought. Two real consumers already shape it: the card game and Stoolit.',
-        'Todo jogo de sofá que construo resolve de novo os mesmos problemas: entrar sem conta, semântica de input, reconexão, estado privado em cada celular, um relay quando a rede local não basta. Este framework tira essa camada do jogo do palhaço e vira um protocolo reutilizável e white label: host local primeiro, relay de reserva, primitivas de controle acessíveis como parte do contrato, não como remendo. Dois consumidores reais já moldam o desenho: o jogo de cartas e o Stoolit.',
+        'Joining without accounts, input semantics, reconnection, private phone state, relay fallback. Extracting that layer from the clown game into a white-label protocol, shaped by two real consumers: the card game and Stoolit.',
+        'Entrar sem conta, semântica de input, reconexão, estado privado no celular, relay de reserva. Extraindo essa camada do jogo do palhaço para um protocolo white label, moldado por dois consumidores reais: o jogo de cartas e o Stoolit.',
       ),
       points: [
         t('Local-first protocol, relay only when needed', 'Protocolo local-first, relay só quando precisa'),
@@ -256,6 +252,14 @@ export default function App() {
       link: LINKS.pokeaway,
     },
     {
+      title: 'Dikastis',
+      tag: t('2020–2021 · 1,000+ users', '2020–2021 · mais de 1.000 usuários'),
+      body: t(
+        'Online judge helping teachers track problem-solving skills, live feedback and hints. Microservices in Java, React, Golang, RabbitMQ and GraphQL.',
+        'Juiz online ajudando professores a acompanhar resolução de problemas, feedback ao vivo e dicas. Microsserviços em Java, React, Golang, RabbitMQ e GraphQL.',
+      ),
+    },
+    {
       title: t('Live, sometimes', 'Live, às vezes'),
       tag: 'wildclownbr',
       body: t(
@@ -271,37 +275,55 @@ export default function App() {
       when: t('Dec 2026 — now', 'Dez 2026 — agora'),
       role: t('Partner Engineer, Meta', 'Partner Engineer, Meta'),
       where: t('São Paulo', 'São Paulo'),
-      body: t(
-        'Helping partners build and scale on Meta platforms. Bootcamp in England, then the São Paulo team.',
-        'Ajudando parceiros a construir e escalar nas plataformas da Meta. Bootcamp na Inglaterra, depois o time de São Paulo.',
-      ),
+      body: t('Helping partners build and scale on Meta platforms. Bootcamp in London, then the São Paulo team.', 'Ajudando parceiros a construir e escalar nas plataformas da Meta. Bootcamp em Londres, depois o time de São Paulo.'),
+      bullets: [] as string[],
+      stack: [] as string[],
     },
     {
-      when: t('Until Nov 2026', 'Até nov 2026'),
-      role: t('Backend engineering, IORQ', 'Engenharia backend, IORQ'),
-      where: t('Fintech', 'Fintech'),
-      body: t(
-        'Backend work in fintech and marketplaces: the unglamorous, load-bearing kind of software.',
-        'Trabalho backend em fintech e marketplaces: o tipo de software sem glamour que sustenta o resto.',
-      ),
+      when: t('2025 — Nov 2026', '2025 — nov 2026'),
+      role: t('Backend Engineer, IORQ', 'Engenheiro Backend, IORQ'),
+      where: t('Credit funds · fintech', 'Fundos de crédito · fintech'),
+      body: t('Systems behind credit funds, where a small mistake sends money to the wrong place.', 'Sistemas por trás de fundos de crédito, onde um erro pequeno manda dinheiro para o lugar errado.'),
+      bullets: [
+        t('Core operation: buying, settling and renegotiating receivables, connected to banks, the asset registry and fund administrators', 'Operação central: compra, liquidação e renegociação de recebíveis, conectado a bancos, registradora e administradoras'),
+        t('Started the access-control service, per-fund permissions, later adopted by other products', 'Iniciou o serviço de controle de acesso, permissões por fundo, depois adotado por outros produtos'),
+        t('Partner message monitoring, fund setup and loss-provisioning screens, and splitting the administrator service one administrator at a time', 'Monitoramento de mensagens com parceiros, telas de cadastro de fundo e provisão de perdas, e a divisão do serviço de administradoras uma por vez'),
+      ],
+      stack: ['Kotlin', 'PostgreSQL', 'B3', 'REST'],
     },
     {
-      when: t('Always', 'Sempre'),
-      role: t('Indie games & agent infrastructure', 'Jogos indie e infraestrutura de agentes'),
-      where: t('Nights and weekends', 'Noites e fins de semana'),
-      body: t(
-        'Party games, real-time protocols and AI agents as co-developers, with independent review and staging proof before anything ships.',
-        'Party games, protocolos em tempo real e agentes de IA como co-desenvolvedores, com revisão independente e prova em staging antes de qualquer entrega.',
-      ),
+      when: 'Mar 2023 — 2025',
+      role: t('Backend Software Engineer II, Acqio', 'Engenheiro Backend II, Acqio'),
+      where: t('Recife · hybrid', 'Recife · híbrido'),
+      body: t('Payments and accreditation at scale.', 'Pagamentos e credenciamento em escala.'),
+      bullets: [
+        t('Led the design and build of a 3-Domain Secure system: chargebacks down 50%, income up 30%, mentoring colleagues through it', 'Liderou o desenho e a construção do sistema 3-Domain Secure: chargebacks 50% menores, receita 30% maior, mentorando colegas no caminho'),
+        t('Franchisee portal core API, removing manual data-view work', 'API central do portal do franqueado, removendo trabalho manual de consulta'),
+        t('Customer accreditation flow and document validation, plus Elasticsearch and Grafana metrics for sales and support', 'Fluxo de credenciamento e validação de documentos, mais métricas com Elasticsearch e Grafana para vendas e suporte'),
+      ],
+      stack: ['Kotlin', 'SQL Server', 'MongoDB', 'Azure', 'Elasticsearch', 'Grafana', 'Docker'],
     },
     {
-      when: t('Foundation', 'Base'),
-      role: t('Computer Science, UFPE', 'Ciência da Computação, UFPE'),
+      when: 'Jan 2022 — Mar 2023',
+      role: t('Fullstack Engineer, SNBNY', 'Engenheiro Fullstack, SNBNY'),
+      where: t('Loans team · Florida, remote', 'Time de empréstimos · Flórida, remoto'),
+      body: t('Consumer lending, US market.', 'Crédito ao consumidor, mercado dos EUA.'),
+      bullets: [
+        t('ACH payment API: 2,000+ customers paying loans through the portal instead of email', 'API de pagamento ACH: mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail'),
+        t('Led customer risk-analysis integration, 25% cost reduction', 'Liderou a integração de análise de risco de clientes, 25% de redução de custo'),
+      ],
+      stack: ['Ruby on Rails', 'Vue.js', 'PostgreSQL', 'Docker', 'Sentry'],
+    },
+    {
+      when: 'Mar 2020 — Dec 2021',
+      role: t('Fullstack Engineer, Midiavox', 'Engenheiro Fullstack, Midiavox'),
       where: 'Recife',
-      body: t(
-        'Pernambucano, trained at UFPE, now building from São Paulo.',
-        'Pernambucano, formado na UFPE, hoje construindo de São Paulo.',
-      ),
+      body: t('Support tooling and customer deployments.', 'Ferramentas de suporte e implantações em clientes.'),
+      bullets: [
+        t('Interfaces to reconcile user information during calls, speeding up support', 'Interfaces para reconciliar informações do usuário durante a ligação, acelerando o suporte'),
+        t('Deployed products into customer systems and kept them running', 'Implantou produtos nos sistemas dos clientes e manteve tudo rodando'),
+      ],
+      stack: ['Java', 'JavaScript', 'Vue.js'],
     },
   ]
 
@@ -311,8 +333,8 @@ export default function App() {
       <header className="nav">
         <a className="brand" href="#top">Gabriel Teixeira</a>
         <nav aria-label={t('Sections', 'Seções')}>
-          <a href="#work">{t('Work', 'Projetos')}</a>
           <a href="#experience">{t('Experience', 'Trajetória')}</a>
+          <a href="#work">{t('Side projects', 'Projetos paralelos')}</a>
           <a href="#now">{t('Now', 'Agora')}</a>
           <a href="#contact">{t('Contact', 'Contato')}</a>
         </nav>
@@ -345,21 +367,22 @@ export default function App() {
               )}
             </p>
             <div className="cta">
-              <a className="btn primary" href="#work">{t('See the work', 'Ver os projetos')}</a>
+              <a className="btn primary" href="#experience">{t('Experience first', 'Trajetória primeiro')}</a>
+              <a className="btn" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
             <ul className="chips" aria-label={t('Quick facts', 'Fatos rápidos')}>
-              <li>Meta</li><li>UFPE · CS</li><li>Python · Kotlin · TypeScript</li>
+              <li>Meta</li><li>UFPE · CS 2022</li><li>{t('Backend since 2020', 'Backend desde 2020')}</li><li>Kotlin · Java · Python</li><li>PT · EN · ES</li>
               <li>{t('Open source, MIT', 'Open source, MIT')}</li>
               <li>{t('Game on itch.io', 'Jogo no itch.io')}</li>
             </ul>
           </div>
           <figure className="hero-card">
-            <img src={`${import.meta.env.BASE_URL}gabriel.jpg`} alt={t('Gabriel Teixeira in London Chinatown', 'Gabriel Teixeira na Chinatown de Londres')} width="900" height="1200" />
+            <img src={`${import.meta.env.BASE_URL}gabriel.jpg?v=2`} alt={t('Gabriel Teixeira in London Chinatown', 'Gabriel Teixeira na Chinatown de Londres')} width="900" height="1200" />
             <figcaption>
               <strong>Gabriel Teixeira</strong>
               <span>{t('This page is a living resume. It changes as the work does.', 'Esta página é um resume vivo. Ela muda conforme o trabalho muda.')}</span>
-              <small>{t('London · December 2026', 'Londres · dezembro de 2026')}</small>
+              <small>{t('London - Where I bootcamped for Meta', 'Londres - onde fiz o bootcamp da Meta')}</small>
             </figcaption>
           </figure>
         </section>
@@ -372,9 +395,60 @@ export default function App() {
           </div>
         </div>
 
+        <section id="experience" className="section">
+          <div className="section-head reveal">
+            <p className="eyebrow">{t('Experience', 'Trajetória')}</p>
+            <h2>{t('Professional first, ', 'Profissional primeiro, ')}<em>{t('kept honest', 'sem enfeite')}</em>.</h2>
+          </div>
+          <ol className="timeline">
+            {timeline.map((item) => (
+              <li key={item.role} className="reveal">
+                <span className="when">{item.when}</span>
+                <div>
+                  <h3>{item.role} <small>· {item.where}</small></h3>
+                  <p>{item.body}</p>
+                  {item.bullets.length > 0 && (
+                    <ul className="points">{item.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+                  )}
+                  {item.stack.length > 0 && (
+                    <ul className="stack">{item.stack.map((x) => <li key={x}>{x}</li>)}</ul>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div className="edu reveal">
+            <div>
+              <h3>{t('Education', 'Formação')}</h3>
+              <p><strong>{t('BSc Computer Science, UFPE', 'Ciência da Computação, UFPE')}</strong> · 2017–2022 · GPA 7.85/10<br />
+              SENAC · 2016</p>
+            </div>
+            <div>
+              <h3>{t('Languages & eligibility', 'Idiomas e elegibilidade')}</h3>
+              <p>{t('Portuguese native, English fluent, Spanish proficient. Brazilian and Portuguese dual citizenship, Portuguese work permit.', 'Português nativo, inglês fluente, espanhol proficiente. Dupla cidadania brasileira e portuguesa, permissão de trabalho em Portugal.')}</p>
+            </div>
+            <div>
+              <h3>{t('Writing', 'Artigos')}</h3>
+              <p>{t('System design notes on LinkedIn: ACID databases, abstraction, Keda and scheduled jobs, test structure for CI.', 'Notas de system design no LinkedIn: bancos ACID, abstração, Keda e jobs agendados, estrutura de testes para CI.')}{' '}
+              <a href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></p>
+            </div>
+          </div>
+
+          <div className="principles reveal">
+            <h3>{t('How I work', 'Como eu trabalho')}</h3>
+            <ul>
+              <li><strong>{t('Proof over promises.', 'Prova antes de promessa.')}</strong> {t('Real captures from staging, labelled by provenance. A recreation is never passed off as the product.', 'Capturas reais de staging, com procedência declarada. Recriação nunca se passa pelo produto.')}</li>
+              <li><strong>{t('Independent review.', 'Revisão independente.')}</strong> {t('The author never reviews their own work, human or agent. Verdicts are written down.', 'Quem escreveu nunca revisa o próprio trabalho, humano ou agente. Vereditos ficam registrados.')}</li>
+              <li><strong>{t('Accessibility is architecture.', 'Acessibilidade é arquitetura.')}</strong> {t('If a blind player cannot play, the protocol is wrong, not the player.', 'Se um jogador cego não consegue jogar, o protocolo está errado, não o jogador.')}</li>
+              <li><strong>{t('Local first, cloud when earned.', 'Local primeiro, nuvem quando merecer.')}</strong> {t('The room should keep playing when the internet does not cooperate.', 'A sala continua jogando quando a internet não coopera.')}</li>
+            </ul>
+          </div>
+        </section>
+
         <section id="work" className="section">
           <div className="section-head reveal">
-            <p className="eyebrow">{t('Selected work', 'Projetos em destaque')}</p>
+            <p className="eyebrow">{t('Side projects', 'Projetos paralelos')}</p>
             <h2>{t('Three systems, one obsession: ', 'Três sistemas, uma obsessão: ')}<em>{t('connection', 'conexão')}</em>.</h2>
             <p>{t('Agents talking to agents. A room talking through a TV. Phones becoming controllers. Same problem, three shapes.', 'Agentes falando com agentes. Uma sala falando através da TV. Celulares virando controles. O mesmo problema, três formas.')}</p>
           </div>
@@ -406,34 +480,6 @@ export default function App() {
                 {m.link && <a href={m.link} target="_blank" rel="noreferrer">{t('Open', 'Abrir')} ↗</a>}
               </article>
             ))}
-          </div>
-        </section>
-
-        <section id="experience" className="section">
-          <div className="section-head reveal">
-            <p className="eyebrow">{t('Experience', 'Trajetória')}</p>
-            <h2>{t('The short version, ', 'A versão curta, ')}<em>{t('kept honest', 'sem enfeite')}</em>.</h2>
-          </div>
-          <ol className="timeline">
-            {timeline.map((item) => (
-              <li key={item.role} className="reveal">
-                <span className="when">{item.when}</span>
-                <div>
-                  <h3>{item.role} <small>· {item.where}</small></h3>
-                  <p>{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          <div className="principles reveal">
-            <h3>{t('How I work', 'Como eu trabalho')}</h3>
-            <ul>
-              <li><strong>{t('Proof over promises.', 'Prova antes de promessa.')}</strong> {t('Real captures from staging, labelled by provenance. A recreation is never passed off as the product.', 'Capturas reais de staging, com procedência declarada. Recriação nunca se passa pelo produto.')}</li>
-              <li><strong>{t('Independent review.', 'Revisão independente.')}</strong> {t('The author never reviews their own work, human or agent. Verdicts are written down.', 'Quem escreveu nunca revisa o próprio trabalho, humano ou agente. Vereditos ficam registrados.')}</li>
-              <li><strong>{t('Accessibility is architecture.', 'Acessibilidade é arquitetura.')}</strong> {t('If a blind player cannot play, the protocol is wrong, not the player.', 'Se um jogador cego não consegue jogar, o protocolo está errado, não o jogador.')}</li>
-              <li><strong>{t('Local first, cloud when earned.', 'Local primeiro, nuvem quando merecer.')}</strong> {t('The room should keep playing when the internet does not cooperate.', 'A sala continua jogando quando a internet não coopera.')}</li>
-            </ul>
           </div>
         </section>
 
@@ -470,7 +516,8 @@ export default function App() {
           <h2>{t('Build something ', 'Vamos construir algo ')}<em>{t('connected', 'conectado')}</em>?</h2>
           <p>{t('The fastest way to reach me is GitHub. The clown, if you insist, is on stream.', 'O caminho mais rápido até mim é o GitHub. O palhaço, se você insistir, está na live.')}</p>
           <div className="cta center">
-            <a className="btn primary" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a className="btn primary" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             <a className="btn" href={LINKS.bridge} target="_blank" rel="noreferrer">Agent Realtime Bridge ↗</a>
             <a className="btn" href={LINKS.itch} target="_blank" rel="noreferrer">itch.io ↗</a>
           </div>

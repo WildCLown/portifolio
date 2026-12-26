@@ -176,7 +176,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .more-card a { font-weight: 600; text-decoration: none; }
 
 .timeline { list-style: none; padding: 0; margin: 0; }
-.timeline li { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.timeline > li { display: grid; grid-template-columns: 190px 1fr; gap: 1.5rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
 .timeline .when { color: var(--gold); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; padding-top: .3rem; }
 .timeline h3 small { color: var(--muted); font-weight: 500; font-size: 1rem; }
 
@@ -205,7 +205,7 @@ section[id], footer[id] { scroll-margin-top: 76px; }
   .hero-card { max-width: 380px; }
   .nav nav { display: none; }
   .nav-actions { margin-left: auto; }
-  .timeline li { grid-template-columns: 1fr; gap: .4rem; }
+  .timeline > li { grid-template-columns: 1fr; gap: .4rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .bridge { grid-template-columns: 1fr; }
   .wire { width: 2px; height: 56px; justify-self: center; background: repeating-linear-gradient(180deg, var(--line) 0 6px, transparent 6px 12px); }
@@ -234,3 +234,11 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .lab-head { margin-top: 2.6rem; }
 .motion-off *, .motion-off *::before, .motion-off *::after { animation-play-state: paused !important; }
 @media (max-width: 640px) { .nav .print { display: none; } }
+
+.edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2.2rem; border-top: 1px solid var(--line); padding-top: 1.8rem; }
+.more-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.shot-main { margin: 0; position: relative; }
+.shot-main > img:first-child { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+.shot-phone { position: absolute; right: 14px; bottom: 34px; width: 26%; border-radius: 12px; border: 2px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.55); }
+.shot-main figcaption { color: var(--muted); font-size: .85rem; margin-top: .7rem; }
+@media (max-width: 860px) { .edu { grid-template-columns: 1fr; } }
