@@ -14,7 +14,7 @@ const LINKS = {
   tiktok: 'https://www.tiktok.com/@wildclownbr',
 }
 
-function useReveal() {
+function useReveal(deps: unknown[] = []) {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal')
     const io = new IntersectionObserver(
@@ -27,7 +27,8 @@ function useReveal() {
       900,
     )
     return () => { io.disconnect(); clearTimeout(fallback) }
-  }, [])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps)
 }
 
 function useProgress() {
@@ -196,6 +197,7 @@ export default function App() {
   })
   const [ossIdx, setOssIdx] = useState(0)
   const [persIdx, setPersIdx] = useState(0)
+  useReveal([view, ossIdx, persIdx, lang])
   const go = (v: View) => {
     setView(v)
     window.history.replaceState(null, '', v === 'home' ? '#top' : `#${v}`)
@@ -203,7 +205,6 @@ export default function App() {
   }
   const t = (en: string, pt: string) => (lang === 'en' ? en : pt)
   const progress = useProgress()
-  useReveal()
   const mainRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -237,6 +238,7 @@ export default function App() {
     },
     {
       id: 'wacws',
+      group: 'personal',
       kicker: t('Party game · on itch.io', 'Party game · no itch.io'),
       title: "What a Clown Wouldn't Say",
       lede: t(

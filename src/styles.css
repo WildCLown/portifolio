@@ -289,3 +289,15 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .stack-controls button { background: var(--panel); border: 1px solid var(--line); color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font: inherit; }
 .stack-controls button:hover { border-color: var(--gold); color: var(--gold); }
 @media (max-width: 860px) { .card-stack { height: 248px; } }
+
+/* bugfix pass */
+html, body { overflow-x: clip; }
+.brand { white-space: nowrap; }
+@media (max-width: 860px) {
+  .nav { flex-wrap: wrap; row-gap: .55rem; }
+  .nav nav { display: flex; order: 3; width: 100%; gap: 1.1rem; overflow-x: auto; padding-bottom: .15rem; }
+  .nav .motion { display: none; }
+}
+
+.timeline > li > div { padding-left: .7rem; }
+@media (max-width: 860px) { .timeline > li > div { padding-left: 0; } }
