@@ -152,34 +152,123 @@ function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
 }
 
 
-type JobProject = { title: string; tag: string; body: string }
+type JobProject = { title: string; tag: string; body: string; visual?: string }
+
+function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string) => string }) {
+  if (kind === 'monitor') {
+    return (
+      <div className="viz viz-monitor" aria-hidden="true">
+        <div className="viz-dots">
+          {Array.from({ length: 50 }).map((_, i) => <i key={i} className={i === 37 ? 'bad' : ''} />)}
+        </div>
+        <p>{t('50 sent · 49 answered · 1 missing → alert', '50 enviadas · 49 respondidas · 1 faltando → alerta')}</p>
+      </div>
+    )
+  }
+  if (kind === 'split') {
+    return (
+      <div className="viz viz-split" aria-hidden="true">
+        <div className="viz-big">{t('One huge service', 'Um serviço cavalar')}<small>{t('every administrator inside', 'todas as administradoras dentro')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-lambdas">
+          <i>λ adm A</i><i>λ adm B</i><i>λ adm C</i><i>λ {t('new partner', 'novo parceiro')}</i>
+          <small>{t('each scales on its own', 'cada uma escala sozinha')}</small>
+        </div>
+      </div>
+    )
+  }
+  if (kind === 'fund') {
+    return (
+      <div className="viz viz-fund" aria-hidden="true">
+        <div className="viz-window">
+          <b>{t('Fund manager', 'Gerenciador de fundo')}</b>
+          <span>{t('Documents', 'Documentos')} · 12</span>
+          <span>{t('Parameters', 'Parâmetros')} · {t('provisioning rules', 'regras de provisão')}</span>
+          <span>{t('History', 'Histórico')} · {t('what changed', 'o que mudou')}</span>
+        </div>
+      </div>
+    )
+  }
+  if (kind === '3ds') {
+    return (
+      <div className="viz viz-flow" aria-hidden="true">
+        <div className="viz-step">{t('Pay in the browser', 'Paga no navegador')}<small>{t('checkout', 'checkout')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step phone">{t('Confirm on the phone', 'Confirma no celular')}<small>{t('pending confirmation', 'confirmação pendente')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step ok">{t('Approved', 'Aprovado')}<small>{t('chargeback avoided', 'chargeback evitado')}</small></div>
+      </div>
+    )
+  }
+  if (kind === 'ach') {
+    return (
+      <div className="viz viz-flow" aria-hidden="true">
+        <div className="viz-step">{t('Customer portal', 'Portal do cliente')}<small>2,000+</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step">ACH API<small>{t('bank debit', 'débito bancário')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step ok">{t('Loan paid', 'Empréstimo pago')}<small>{t('no email thread', 'sem fio de e-mail')}</small></div>
+      </div>
+    )
+  }
+  if (kind === 'risk') {
+    return (
+      <div className="viz viz-flow" aria-hidden="true">
+        <div className="viz-step">{t('Application', 'Solicitação')}</div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step">{t('Risk analysis', 'Análise de risco')}<small>{t('automated', 'automatizada')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step ok">−25%<small>{t('cost', 'custo')}</small></div>
+      </div>
+    )
+  }
+  if (kind === 'mail') {
+    return (
+      <div className="viz viz-flow" aria-hidden="true">
+        <div className="viz-step">{t('One form', 'Um formulário')}<small>{t('name · role · phone', 'nome · cargo · telefone')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step">{t('Signature preview', 'Prévia da assinatura')}<small>{t('right in the browser', 'direto no navegador')}</small></div>
+        <span className="viz-arrow">→</span>
+        <div className="viz-step ok">Edge · Thunderbird<small>{t('ready to paste', 'pronta para colar')}</small></div>
+      </div>
+    )
+  }
+  return null
+}
 
 function ProjectStack({ projects, t }: { projects: JobProject[]; t: (en: string, pt: string) => string }) {
   const [idx, setIdx] = useState(0)
   if (projects.length === 0) return null
-  const next = () => setIdx((idx + 1) % projects.length)
-  const prev = () => setIdx((idx - 1 + projects.length) % projects.length)
+  const active = projects[idx]
+  const mid = (projects.length - 1) / 2
   return (
-    <div className="stack-wrap">
-      <div className="card-stack" onClick={next} role="button" tabIndex={0}
-        aria-label={t('Next project card', 'Próximo card de projeto')}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next() } }}>
-        {projects.map((proj, i) => {
-          const depth = (i - idx + projects.length) % projects.length
-          if (depth > 2) return null
-          return (
-            <article key={proj.title} className={`stack-card depth-${depth}`} aria-hidden={depth !== 0}>
-              <p className="eyebrow">{proj.tag}</p>
-              <h4>{proj.title}</h4>
-              {depth === 0 && <p>{proj.body}</p>}
-            </article>
-          )
-        })}
+    <div className="fan-wrap">
+      <div className="card-fan" role="tablist" aria-label={t('Projects', 'Projetos')}>
+        {projects.map((proj, i) => (
+          <button
+            key={proj.title}
+            type="button"
+            role="tab"
+            aria-selected={i === idx}
+            title={proj.title}
+            className={`fan-card ${i === idx ? 'active' : ''}`}
+            style={{
+              left: `calc(50% + ${i - mid} * var(--fan-step) - var(--fan-half))`,
+              transform: `rotate(${(i - mid) * 7}deg) translateY(${i === idx ? -22 : Math.abs(i - mid) * 7}px)`,
+              zIndex: i === idx ? 20 : i + 1,
+            }}
+            onClick={() => setIdx(i)}
+          >
+            <span className="fan-suit">{['♠', '♥', '♦', '♣'][i % 4]}</span>
+            <span className="fan-title">{proj.title}</span>
+          </button>
+        ))}
       </div>
-      <div className="stack-controls">
-        <button type="button" onClick={prev} aria-label={t('Previous', 'Anterior')}>←</button>
-        <span>{idx + 1} / {projects.length} · {t('click the card', 'clica no card')}</span>
-        <button type="button" onClick={next} aria-label={t('Next', 'Próximo')}>→</button>
+      <div className="fan-info" key={active.title}>
+        <p className="eyebrow">{active.tag}</p>
+        <h4>{active.title}</h4>
+        <p>{active.body}</p>
+        <ProjectVisual kind={active.visual} t={t} />
       </div>
     </div>
   )
@@ -386,25 +475,25 @@ export default function App() {
     [
       { title: t('Credit funds core', 'Núcleo de fundos de crédito'), tag: 'IORQ', body: t('Buying, settling and renegotiating receivables, connected to banks, the asset registry and fund administrators. Rules full of exceptions, where a small mistake sends money to the wrong place.', 'Compra, liquidação e renegociação de recebíveis, conectado a bancos, registradora e administradoras. Regras cheias de exceção, onde um erro pequeno manda dinheiro para o lugar errado.') },
       { title: t('Access control service', 'Serviço de controle de acesso'), tag: 'IORQ', body: t('Started the service that decides who can see and do what, with permissions per fund. Other products later moved onto it.', 'Iniciou o serviço que decide quem pode ver e fazer o quê, com permissões por fundo. Outros produtos migraram para ele depois.') },
-      { title: t('Partner message monitoring', 'Monitoramento de mensagens com parceiros'), tag: 'IORQ', body: t('A tool that follows messages exchanged with partners and shows when an answer is late or something has failed.', 'Ferramenta que acompanha as mensagens trocadas com parceiros e mostra quando uma resposta atrasa ou algo falhou.') },
-      { title: t('Splitting the administrator service', 'Divisão do serviço de administradoras'), tag: 'IORQ', body: t('Breaking up a large daily system one fund administrator at a time, in small releases with tests.', 'Quebrando um sistema grande e diário uma administradora por vez, em entregas pequenas com testes.') },
+      { title: t('Partner message monitoring', 'Monitoramento de mensagens com parceiros'), tag: 'IORQ', body: t('Send 50 messages to a partner, expect 50 answers back. If one never arrives, the system raises an alert instead of letting it pass silently.', 'Joga 50 mensagens ao parceiro, esperamos 50 respostas. Se uma não é recebida, o sistema consta alerta em vez de deixar passar em silêncio.'), visual: 'monitor' },
+      { title: t('Splitting the administrator service', 'Divisão do serviço de administradoras'), tag: 'IORQ', body: t('One huge service held every administrator, but a new partner only used one of its APIs. It became modular: each administrator its own lambda, so autoscaling is efficient and a new partner spins up only what it uses.', 'Um serviço muito grande e cavalar tinha todas as administradoras, mas um parceiro novo usava só uma das APIs dentro dele. Virou modular: cada administradora sua lambda, possibilitando auto-scale eficiente e parceiro novo subindo só o que usa.'), visual: 'split' },
       { title: t('IORQ × B3 implantation', 'Implantação IORQ × B3'), tag: 'IORQ · B3', body: t('Key role in an implantation project between IORQ and B3, praised publicly by a partner on LinkedIn.', 'Papel fundamental num projeto de implantação entre IORQ e B3, elogiado publicamente por um parceiro no LinkedIn.') },
-      { title: t('Fund manager screens', 'Telas para gestores de fundo'), tag: 'IORQ', body: t('Pages to set up a fund, define loss-provisioning rules and see what changed over time.', 'Páginas para cadastrar fundo, definir regras de provisão de perdas e ver o que mudou ao longo do tempo.') },
+      { title: t('Fund manager screens', 'Telas para gestores de fundo'), tag: 'IORQ', body: t('An investment fund manager: the documents, the parameters, the provisioning rules and the history of what changed, in one place for fund managers.', 'Um gerenciador de fundo de investimento: os documentos, os parâmetros, as regras de provisão e o histórico do que mudou, num lugar só para os gestores.'), visual: 'fund' },
     ],
     [
-      { title: '3-Domain Secure', tag: t('Led · payments', 'Liderança · pagamentos'), body: t('Designed and led the build of the 3DS system. Chargebacks down 50%, income up 30%, mentoring colleagues through it. It became the most profitable system in the company.', 'Desenhou e liderou a construção do sistema 3DS. Chargebacks 50% menores, receita 30% maior, mentorando colegas. Virou o sistema mais lucrativo da empresa.') },
+      { title: '3-Domain Secure', tag: t('Led · payments', 'Liderança · pagamentos'), body: t('You pay in the browser and a pending confirmation appears on your phone to proceed. Designed and led the build: chargebacks down 50%, income up 30%, mentoring colleagues. It became the most profitable system in the company.', 'Você paga no navegador e aparece uma confirmação pendente no celular para prosseguir. Desenhou e liderou a construção: chargebacks 50% menores, receita 30% maior, mentorando colegas. Virou o sistema mais lucrativo da empresa.'), visual: '3ds' },
       { title: t('Franchisee portal core API', 'API central do portal do franqueado'), tag: 'Acqio', body: t('Automated the data-view process and removed manual work from the team routine.', 'Automatizou o processo de consulta de dados e tirou trabalho manual da rotina do time.') },
       { title: t('Customer accreditation flow', 'Fluxo de credenciamento de clientes'), tag: 'Acqio', body: t('Document format and size validation, third-party verification APIs and custom rules keeping the database clean.', 'Validação de formato e tamanho de documentos, APIs de verificação de terceiros e regras próprias mantendo o banco limpo.') },
       { title: t('Metrics with Elasticsearch and Grafana', 'Métricas com Elasticsearch e Grafana'), tag: t('Observability', 'Observabilidade'), body: t('Faster error analysis and robust tools for the sales team.', 'Análise de erros mais rápida e ferramentas robustas para o time de vendas.') },
     ],
     [
-      { title: 'ACH Payment API', tag: t('Loans · US', 'Empréstimos · EUA'), body: t('Over 2,000 customers paying loans through the portal instead of email, with messaging integration and retention processes.', 'Mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail, com integração de mensagens e processos de retenção.') },
-      { title: t('Customer risk analysis', 'Análise de risco de clientes'), tag: t('Led', 'Liderança'), body: t('Led the design and build of the risk-analysis integration. Process automation and 25% cost reduction.', 'Liderou o desenho e a construção da integração de análise de risco. Automação de processo e 25% de redução de custo.') },
+      { title: 'ACH Payment API', tag: t('Loans · US', 'Empréstimos · EUA'), body: t('Over 2,000 customers paying loans through the portal instead of email, with messaging integration and retention processes.', 'Mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail, com integração de mensagens e processos de retenção.'), visual: 'ach' },
+      { title: t('Customer risk analysis', 'Análise de risco de clientes'), tag: t('Led', 'Liderança'), body: t('Led the design and build of the risk-analysis integration. Process automation and 25% cost reduction.', 'Liderou o desenho e a construção da integração de análise de risco. Automação de processo e 25% de redução de custo.'), visual: 'risk' },
     ],
     [
       { title: t('Call reconciliation interfaces', 'Interfaces de reconciliação em ligação'), tag: 'Midiavox', body: t('Easy interfaces to reconcile user information while in call, speeding up the support process.', 'Interfaces simples para reconciliar informações do usuário durante a ligação, acelerando o suporte.') },
       { title: t('Customer deployments', 'Implantações em clientes'), tag: 'Midiavox', body: t('Deploying products into customer systems and guaranteeing they kept working.', 'Implantando produtos nos sistemas dos clientes e garantindo que continuassem funcionando.') },
-      { title: 'Dikastis', tag: t('Same era · 1,000+ users', 'Mesma época · mais de 1.000 usuários'), body: t('Online judge for teachers to track problem-solving, live feedback and hints. Microservices in Java, React, Golang, RabbitMQ and GraphQL, with code sandboxing.', 'Juiz online para professores acompanharem resolução de problemas, feedback ao vivo e dicas. Microsserviços em Java, React, Golang, RabbitMQ e GraphQL, com sandbox de código.') },
+      { title: 'MailSignature', tag: 'Midiavox', body: t('One form generates the email signature and shows it right in the browser, ready to carry into Edge or Thunderbird. The concept: nobody edits HTML by hand to sign an email.', 'Um formulário gera a assinatura de e-mail e mostra direto no navegador, pronta para levar ao Edge ou ao Thunderbird. O conceito: ninguém edita HTML na mão para assinar um e-mail.'), visual: 'mail' },
     ],
   ]
 
