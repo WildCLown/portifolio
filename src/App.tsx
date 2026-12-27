@@ -155,9 +155,25 @@ function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
 type JobProject = { title: string; tag: string; body: string; visual?: string }
 
 function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string) => string }) {
+  const label = (en: string, pt: string) => t(en, pt)
   if (kind === 'monitor') {
     return (
       <div className="viz viz-monitor" aria-hidden="true">
+        <div className="viz-scene">
+          <svg viewBox="0 0 520 150" role="img">
+            <rect x="10" y="45" width="110" height="62" rx="10" className="svg-box" />
+            <text x="65" y="72" textAnchor="middle" className="svg-text">IORQ</text>
+            <text x="65" y="92" textAnchor="middle" className="svg-sub">{label('sends 50', 'envia 50')}</text>
+            <rect x="400" y="45" width="110" height="62" rx="10" className="svg-box" />
+            <text x="455" y="72" textAnchor="middle" className="svg-text">{label('Partner', 'Parceiro')}</text>
+            <text x="455" y="92" textAnchor="middle" className="svg-sub">{label('answers 49', 'responde 49')}</text>
+            <path d="M125 62 H395" className="svg-line ok" markerEnd="url(#arr)" />
+            <path d="M395 92 H125" className="svg-line" markerEnd="url(#arr)" />
+            <circle cx="260" cy="92" r="13" className="svg-alert" />
+            <text x="260" y="97" textAnchor="middle" className="svg-alert-text">!</text>
+            <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb747" /></marker></defs>
+          </svg>
+        </div>
         <div className="viz-dots">
           {Array.from({ length: 50 }).map((_, i) => <i key={i} className={i === 37 ? 'bad' : ''} />)}
         </div>
@@ -167,12 +183,61 @@ function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string)
   }
   if (kind === 'split') {
     return (
-      <div className="viz viz-split" aria-hidden="true">
-        <div className="viz-big">{t('One huge service', 'Um serviço cavalar')}<small>{t('every administrator inside', 'todas as administradoras dentro')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-lambdas">
-          <i>λ adm A</i><i>λ adm B</i><i>λ adm C</i><i>λ {t('new partner', 'novo parceiro')}</i>
-          <small>{t('each scales on its own', 'cada uma escala sozinha')}</small>
+      <div className="viz" aria-hidden="true">
+        <div className="viz-scene">
+          <svg viewBox="0 0 520 190" role="img">
+            <rect x="8" y="28" width="128" height="128" rx="14" className="svg-big" />
+            <text x="72" y="86" textAnchor="middle" className="svg-text">{label('Huge', 'Cavalar')}</text>
+            <text x="72" y="108" textAnchor="middle" className="svg-sub">{label('one service', 'um serviço')}</text>
+            <path d="M142 92 H196" className="svg-line" markerEnd="url(#arr2)" />
+            <defs><marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb747" /></marker></defs>
+            {[
+              [214, 18, 52, 'λ A'], [282, 18, 52, 'λ B'], [350, 18, 52, 'λ C'],
+              [214, 86, 52, 'λ D'], [350, 86, 52, 'λ E'],
+            ].map(([x, y, w, txt]) => (
+              <g key={String(txt)}>
+                <rect x={Number(x)} y={Number(y)} width={Number(w)} height="52" rx="10" className="svg-lambda" />
+                <text x={Number(x) + Number(w) / 2} y={Number(y) + 32} textAnchor="middle" className="svg-text small">{txt}</text>
+              </g>
+            ))}
+            <rect x="268" y="78" width="72" height="72" rx="12" className="svg-lambda hot" />
+            <text x="304" y="110" textAnchor="middle" className="svg-text">λ {label('new', 'novo')}</text>
+            <text x="304" y="130" textAnchor="middle" className="svg-sub">{label('scales up', 'escala')}</text>
+            <text x="430" y="60" className="svg-sub">{label('small pieces,', 'pedaços pequenos,')}</text>
+            <text x="430" y="82" className="svg-sub">{label('one scales up', 'um escala para cima')}</text>
+            <path d="M420 92 C 400 92, 360 104, 344 110" className="svg-line" />
+          </svg>
+        </div>
+      </div>
+    )
+  }
+  if (kind === '3ds') {
+    return (
+      <div className="viz" aria-hidden="true">
+        <div className="viz-scene">
+          <svg viewBox="0 0 520 190" role="img">
+            <rect x="8" y="30" width="150" height="98" rx="10" className="svg-screen" />
+            <rect x="8" y="30" width="150" height="22" rx="10" className="svg-bar" />
+            <circle cx="24" cy="41" r="4" className="svg-dot-r" /><circle cx="40" cy="41" r="4" className="svg-dot-y" />
+            <text x="83" y="82" textAnchor="middle" className="svg-text">{label('Checkout', 'Compra')}</text>
+            <rect x="43" y="94" width="80" height="20" rx="10" className="svg-btn" />
+            <text x="83" y="108" textAnchor="middle" className="svg-sub dark">{label('Pay', 'Pagar')}</text>
+            <path d="M83 128 v18 M58 150 h50" className="svg-line" />
+            <path d="M166 80 H206" className="svg-line" markerEnd="url(#arr3)" />
+            <rect x="216" y="14" width="76" height="150" rx="16" className="svg-phone" />
+            <rect x="226" y="34" width="56" height="86" rx="8" className="svg-screen" />
+            <circle cx="254" cy="72" r="19" className="svg-ok" />
+            <path d="M244 72 l7 7 l14 -15" className="svg-check" />
+            <text x="254" y="140" textAnchor="middle" className="svg-text small">OK</text>
+            <path d="M300 80 H340" className="svg-line" markerEnd="url(#arr3)" />
+            <defs><marker id="arr3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb747" /></marker></defs>
+            <rect x="350" y="30" width="150" height="98" rx="10" className="svg-screen" />
+            <rect x="350" y="30" width="150" height="22" rx="10" className="svg-bar" />
+            <circle cx="425" cy="82" r="21" className="svg-ok" />
+            <path d="M414 82 l8 8 l15 -16" className="svg-check" />
+            <text x="425" y="120" textAnchor="middle" className="svg-sub">{label('Purchase approved', 'Compra aprovada')}</text>
+            <path d="M425 128 v18 M400 150 h50" className="svg-line" />
+          </svg>
         </div>
       </div>
     )
@@ -182,54 +247,28 @@ function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string)
       <div className="viz viz-fund" aria-hidden="true">
         <div className="viz-window">
           <b>{t('Fund manager', 'Gerenciador de fundo')}</b>
-          <span>{t('Documents', 'Documentos')} · 12</span>
-          <span>{t('Parameters', 'Parâmetros')} · {t('provisioning rules', 'regras de provisão')}</span>
-          <span>{t('History', 'Histórico')} · {t('what changed', 'o que mudou')}</span>
+          <span>▤ {t('Documents', 'Documentos')} · 12</span>
+          <span>⚙ {t('Parameters', 'Parâmetros')} · {t('provisioning rules', 'regras de provisão')}</span>
+          <span>↺ {t('History', 'Histórico')} · {t('what changed', 'o que mudou')}</span>
         </div>
       </div>
     )
   }
-  if (kind === '3ds') {
+  if (kind === 'ach' || kind === 'risk' || kind === 'mail') {
+    const steps =
+      kind === 'ach'
+        ? [[label('Customer portal', 'Portal do cliente'), '2,000+'], ['ACH API', label('bank debit', 'débito bancário')], [label('Loan paid', 'Empréstimo pago'), label('no email thread', 'sem fio de e-mail')]]
+        : kind === 'risk'
+          ? [[label('Application', 'Solicitação'), ''], [label('Risk analysis', 'Análise de risco'), label('automated', 'automatizada')], ['−25%', label('cost', 'custo')]]
+          : [[label('One form', 'Um formulário'), label('name · role · phone', 'nome · cargo · telefone')], [label('Signature preview', 'Prévia da assinatura'), label('right in the browser', 'direto no navegador')], ['Edge · Thunderbird', label('ready to paste', 'pronta para colar')]]
     return (
       <div className="viz viz-flow" aria-hidden="true">
-        <div className="viz-step">{t('Pay in the browser', 'Paga no navegador')}<small>{t('checkout', 'checkout')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step phone">{t('Confirm on the phone', 'Confirma no celular')}<small>{t('pending confirmation', 'confirmação pendente')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step ok">{t('Approved', 'Aprovado')}<small>{t('chargeback avoided', 'chargeback evitado')}</small></div>
-      </div>
-    )
-  }
-  if (kind === 'ach') {
-    return (
-      <div className="viz viz-flow" aria-hidden="true">
-        <div className="viz-step">{t('Customer portal', 'Portal do cliente')}<small>2,000+</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step">ACH API<small>{t('bank debit', 'débito bancário')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step ok">{t('Loan paid', 'Empréstimo pago')}<small>{t('no email thread', 'sem fio de e-mail')}</small></div>
-      </div>
-    )
-  }
-  if (kind === 'risk') {
-    return (
-      <div className="viz viz-flow" aria-hidden="true">
-        <div className="viz-step">{t('Application', 'Solicitação')}</div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step">{t('Risk analysis', 'Análise de risco')}<small>{t('automated', 'automatizada')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step ok">−25%<small>{t('cost', 'custo')}</small></div>
-      </div>
-    )
-  }
-  if (kind === 'mail') {
-    return (
-      <div className="viz viz-flow" aria-hidden="true">
-        <div className="viz-step">{t('One form', 'Um formulário')}<small>{t('name · role · phone', 'nome · cargo · telefone')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step">{t('Signature preview', 'Prévia da assinatura')}<small>{t('right in the browser', 'direto no navegador')}</small></div>
-        <span className="viz-arrow">→</span>
-        <div className="viz-step ok">Edge · Thunderbird<small>{t('ready to paste', 'pronta para colar')}</small></div>
+        {steps.map(([a, b], i) => (
+          <span key={a} className="viz-flow-item">
+            {i > 0 && <span className="viz-arrow">→</span>}
+            <span className={`viz-step ${i === 2 ? 'ok' : ''}`}>{a}{b && <small>{b}</small>}</span>
+          </span>
+        ))}
       </div>
     )
   }

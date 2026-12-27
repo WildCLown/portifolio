@@ -338,3 +338,33 @@ html, body { overflow-x: clip; }
 }
 .fan-wrap { --fan-step: 74px; --fan-half: 75px; }
 @media (max-width: 640px) { .fan-wrap { --fan-step: 50px; --fan-half: 59px; } }
+
+/* dark fan cards, red border, no overlap */
+.card-fan { height: 252px; margin-bottom: .2rem; }
+.fan-card { bottom: 26px; background: linear-gradient(165deg, #241a2e, #140f1d); color: #f3ead8; border: 2px solid #e5484d; box-shadow: 0 14px 30px rgba(0,0,0,.55); }
+.fan-card.active { background: linear-gradient(165deg, #2e1f38, #1a1226); border-color: #ff5a5f; box-shadow: 0 20px 40px rgba(229,72,77,.28); }
+.fan-suit { color: #ff5a5f; }
+.fan-card:nth-child(4n+2) .fan-suit, .fan-card:nth-child(4n+3) .fan-suit { color: #ffb747; }
+.fan-info { margin-top: 1.1rem; position: relative; z-index: 1; }
+.viz-scene { background: #100d1a; border: 1px solid var(--line); border-radius: 14px; padding: .6rem; }
+.viz-scene svg { width: 100%; height: auto; display: block; }
+.svg-box, .svg-screen { fill: #1b1730; stroke: #4a4270; stroke-width: 1.5; }
+.svg-big { fill: #2a1630; stroke: #e5484d; stroke-width: 2; }
+.svg-lambda { fill: #1d1836; stroke: #a78bfa; stroke-width: 1.5; }
+.svg-lambda.hot { fill: #33204a; stroke: #ffb747; stroke-width: 2.5; }
+.svg-phone { fill: #141126; stroke: #ffb747; stroke-width: 2; }
+.svg-bar { fill: #26204a; }
+.svg-btn { fill: #ffb747; }
+.svg-text { fill: #f3ead8; font: 700 17px system-ui, sans-serif; }
+.svg-text.small { font-size: 14px; }
+.svg-sub { fill: #a79fc0; font: 550 13px system-ui, sans-serif; }
+.svg-sub.dark { fill: #221c10; font-weight: 800; }
+.svg-line { stroke: #ffb747; stroke-width: 2.5; fill: none; }
+.svg-line.ok { stroke: #3fae6a; }
+.svg-alert { fill: #e5484d; }
+.svg-alert-text { fill: #fff; font: 900 16px system-ui, sans-serif; }
+.svg-ok { fill: #1e4630; stroke: #3fae6a; stroke-width: 2; }
+.svg-check { stroke: #7ee2a8; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.svg-dot-r { fill: #e5484d; } .svg-dot-y { fill: #ffb747; }
+.viz-flow-item { display: inline-flex; align-items: stretch; gap: .7rem; }
+@media (max-width: 640px) { .card-fan { height: 228px; } .fan-card { bottom: 22px; } }
