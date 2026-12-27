@@ -360,6 +360,17 @@ export default function App() {
   const [ossIdx, setOssIdx] = useState(0)
   const [persIdx, setPersIdx] = useState(0)
   useReveal([view, ossIdx, persIdx, lang])
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      const el = (e.target as HTMLElement).closest('.route-card, .fan-info, .hero-card') as HTMLElement | null
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      el.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+    window.addEventListener('mousemove', move)
+    return () => window.removeEventListener('mousemove', move)
+  }, [])
   const go = (v: View) => {
     setView(v)
     window.history.replaceState(null, '', v === 'home' ? '#top' : `#${v}`)

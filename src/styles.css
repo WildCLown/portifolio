@@ -391,3 +391,32 @@ html, body { overflow-x: clip; }
 .fan-info h4 { margin: .55rem 0 .4rem; }
 .fan-caption { color: var(--muted); font-size: .82rem; text-align: center; margin: .5rem 0 0; }
 .fan-chips { margin-top: .8rem; }
+
+/* unslop pass: matte editorial, red/gold only, no violet glow */
+:root { --bg:#101010; --bg2:#141414; --surface:#171717; --line:#2b2b2b; --text:#f4efe6; --muted:#a8a29a; --gold:#c9973f; --violet:#d63a2f; --red:#d63a2f; --radius:8px; }
+body { background-image: radial-gradient(#262626 1px, transparent 1px); background-size: 26px 26px; background-color: var(--bg); }
+em { font-family: inherit; font-style: normal; color: inherit; box-shadow: inset 0 -0.32em 0 rgba(214,58,47,.45); }
+.progress { background: var(--red); }
+.nav { background: rgba(16,16,16,.92); backdrop-filter: none; }
+.eyebrow { font-family: ui-monospace, Menlo, monospace; letter-spacing:.08em; color: var(--muted); }
+.eyebrow::before { content:"—"; color: var(--red); }
+.pulse { box-shadow:none; animation:none; background: var(--red); border-radius:2px; }
+h1 { letter-spacing:-.035em; animation: rise .7s ease both; }
+@keyframes rise { from { opacity:0; transform: translateY(18px); } }
+.btn, .nav button, .chips li, .stack li, .deck-tabs button { border-radius:6px; }
+.btn.primary { background: var(--text); color:#101010; border-color: var(--text); }
+.btn:hover { transform:none; border-color: var(--red); }
+.hero-card { transform: rotate(-1deg); border-radius:4px; padding:10px 10px 0; background:#f4efe6; color:#171717; }
+.hero-card figcaption { color:#171717; padding:12px 4px 14px; }
+.hero-card figcaption span, .hero-card figcaption small { color:#55504a; }
+.route-card, .fan-info, .hero-card { position:relative; }
+.route-card::after, .fan-info::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; background: radial-gradient(320px circle at var(--mx,50%) var(--my,50%), rgba(244,239,230,.07), transparent 65%); }
+.route-card { border-radius:8px; background:#151515; text-align:left; }
+.route-num { font-family: ui-monospace, Menlo, monospace; color: var(--red); }
+.marquee { border-block:1px solid var(--line); color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size:.85rem; }
+.fan-card { border-radius:8px; }
+.fan-info { background:#151515; border-left-color: var(--red); }
+.fan-result { color: var(--text); }
+.fan-role { background: var(--red); border-radius:4px; }
+.visual, .viz { background:#111; border-radius:8px; }
+.deck-tabs button.active { background: var(--text); color:#101010; }
