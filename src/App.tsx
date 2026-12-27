@@ -155,6 +155,18 @@ function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
 export default function App() {
   const [lang, setLang] = useState<Lang>('en')
   const [paused, setPaused] = useState(false)
+  type View = 'home' | 'work' | 'oss' | 'personal'
+  const [view, setView] = useState<View>(() => {
+    const h = window.location.hash.replace('#', '')
+    return h === 'work' || h === 'oss' || h === 'personal' ? h : 'home'
+  })
+  const [ossIdx, setOssIdx] = useState(0)
+  const [persIdx, setPersIdx] = useState(0)
+  const go = (v: View) => {
+    setView(v)
+    window.history.replaceState(null, '', v === 'home' ? '#top' : `#${v}`)
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }
   const t = (en: string, pt: string) => (lang === 'en' ? en : pt)
   const progress = useProgress()
   useReveal()
@@ -334,11 +346,11 @@ export default function App() {
     <div className={paused ? 'motion-off' : ''}>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
       <header className="nav">
-        <a className="brand" href="#top">Gabriel Teixeira</a>
+        <button type="button" className="brand" onClick={() => go('home')}>Gabriel Teixeira</button>
         <nav aria-label={t('Sections', 'Seções')}>
-          <a href="#experience">{t('Experience', 'Trajetória')}</a>
-          <a href="#oss">{t('Open source', 'Open source')}</a>
-          <a href="#personal">{t('Personal', 'Pessoais')}</a>
+          <button type="button" className={view === 'work' ? 'active' : ''} onClick={() => go('work')}>{t('Work', 'Trabalho')}</button>
+          <button type="button" className={view === 'oss' ? 'active' : ''} onClick={() => go('oss')}>{t('Open source', 'Open source')}</button>
+          <button type="button" className={view === 'personal' ? 'active' : ''} onClick={() => go('personal')}>{t('Personal', 'Pessoais')}</button>
           <a href="#contact">{t('Contact', 'Contato')}</a>
         </nav>
         <div className="nav-actions">
@@ -348,13 +360,14 @@ export default function App() {
           <button type="button" className="motion" onClick={() => setPaused(!paused)} aria-pressed={paused}>
             {paused ? t('Play motion', 'Retomar movimento') : t('Pause motion', 'Pausar movimento')}
           </button>
-          <button type="button" className="print" onClick={() => window.print()}>
+          <button type="button" className="print" onClick={() => { go('work'); setTimeout(() => window.print(), 60) }}>
             {t('Print resume', 'Imprimir resume')}
           </button>
         </div>
       </header>
 
       <main id="top" ref={mainRef}>
+        {view === 'home' && (<>
         <section className="hero reveal">
           <div className="hero-copy">
             <p className="eyebrow"><span className="pulse" /> {t('Partner Engineer at Meta · São Paulo', 'Partner Engineer na Meta · São Paulo')}</p>
@@ -370,7 +383,7 @@ export default function App() {
               )}
             </p>
             <div className="cta">
-              <a className="btn primary" href="#experience">{t('Experience first', 'Trajetória primeiro')}</a>
+              <button type="button" className="btn primary" onClick={() => go('work')}>{t('Follow the work route', 'Seguir a rota de trabalho')}</button>
               <a className="btn" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
               <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
@@ -398,11 +411,36 @@ export default function App() {
           </div>
         </div>
 
-        <section id="experience" className="section">
+        <section className="routes reveal" aria-label={t('Choose a route', 'Escolha uma rota')}>
+          <button type="button" className="route-card" onClick={() => go('work')}>
+            <span className="route-num">01</span>
+            <strong>{t('Work', 'Trabalho')}</strong>
+            <span>{t('One line from Meta today down to the first job in 2020, then education.', 'Uma linha da Meta hoje até o primeiro emprego em 2020, depois a formação.')}</span>
+            <em>{t('Enter →', 'Entrar →')}</em>
+          </button>
+          <button type="button" className="route-card" onClick={() => go('oss')}>
+            <span className="route-num">02</span>
+            <strong>{t('Open source', 'Open source')}</strong>
+            <span>{t('Agent bridge and phone-as-controller framework, one presentation each.', 'Ponte de agentes e framework celular-como-controle, uma apresentação cada.')}</span>
+            <em>{t('Enter →', 'Entrar →')}</em>
+          </button>
+          <button type="button" className="route-card" onClick={() => go('personal')}>
+            <span className="route-num">03</span>
+            <strong>{t('Personal', 'Pessoais')}</strong>
+            <span>{t('Games and experiments, presented project by project.', 'Jogos e experimentos, apresentados projeto a projeto.')}</span>
+            <em>{t('Enter →', 'Entrar →')}</em>
+          </button>
+        </section>
+        </>)}
+
+        {view === 'work' && (
+        <section id="experience" className="section route-view">
           <div className="section-head reveal">
             <p className="eyebrow">{t('Work', 'Trabalho')}</p>
-            <h2>{t('Professional first, ', 'Profissional primeiro, ')}<em>{t('kept honest', 'sem enfeite')}</em>.</h2>
+            <h2>{t('One route, ', 'Uma rota, ')}<em>{t('top to bottom', 'de cima para baixo')}</em>.</h2>
+            <p>{t('Today at the top. Follow the line down through every job to where it started.', 'Hoje no topo. Siga a linha descendo por cada emprego até onde tudo começou.')}</p>
           </div>
+          <p className="route-start">{t('● Today', '● Hoje')}</p>
           <ol className="timeline">
             {timeline.map((item) => (
               <li key={item.role} className="reveal">
@@ -449,14 +487,22 @@ export default function App() {
           </div>
         </section>
 
-        <section id="oss" className="section">
+        )}
+
+        {view === 'oss' && (
+        <section id="oss" className="section deck-view">
           <div className="section-head reveal">
             <p className="eyebrow">{t('Open source', 'Open source')}</p>
             <h2>{t('Infrastructure other people can ', 'Infraestrutura que outros podem ')}<em>{t('build on', 'usar')}</em>.</h2>
             <p>{t('Agents talking to agents. Phones becoming controllers. MIT licensed, documented, tested.', 'Agentes falando com agentes. Celulares virando controles. Licença MIT, documentado, testado.')}</p>
           </div>
 
-          {deepDives.filter((d) => d.group === 'oss').map((d, idx) => (
+          <div className="deck-tabs" role="tablist" aria-label={t('Open source projects', 'Projetos open source')}>
+            {deepDives.filter((d) => d.group === 'oss').map((d, i) => (
+              <button key={d.id} type="button" role="tab" aria-selected={ossIdx === i} className={ossIdx === i ? 'active' : ''} onClick={() => setOssIdx(i)}>{d.title}</button>
+            ))}
+          </div>
+          {deepDives.filter((d) => d.group === 'oss').filter((_, i) => i === ossIdx).map((d, idx) => (
             <article key={d.id} className={`dive reveal ${idx % 2 ? 'flip' : ''}`}>
               <div className="dive-copy">
                 <p className="eyebrow">{d.kicker}</p>
@@ -473,16 +519,31 @@ export default function App() {
             </article>
           ))}
 
+          <div className="deck-nav">
+            <button type="button" disabled={ossIdx === 0} onClick={() => setOssIdx(ossIdx - 1)}>← {t('Previous project', 'Projeto anterior')}</button>
+            <span>{ossIdx + 1} / {deepDives.filter((d) => d.group === 'oss').length}</span>
+            <button type="button" disabled={ossIdx >= deepDives.filter((d) => d.group === 'oss').length - 1} onClick={() => setOssIdx(ossIdx + 1)}>{t('Next project', 'Próximo projeto')} →</button>
+          </div>
         </section>
+        )}
 
-        <section id="personal" className="section">
+        {view === 'personal' && (
+        <section id="personal" className="section deck-view">
           <div className="section-head reveal">
             <p className="eyebrow">{t('Personal projects', 'Projetos pessoais')}</p>
             <h2>{t('Games and things I build ', 'Jogos e coisas que construo ')}<em>{t('for the room', 'para a sala')}</em>.</h2>
             <p>{t('A room talking through a TV, a heist on the big screen, an idle journey. Same obsession with connection, wearing a costume.', 'Uma sala falando através da TV, um assalto na tela grande, uma jornada idle. A mesma obsessão por conexão, de fantasia.')}</p>
           </div>
 
-          {deepDives.filter((d) => d.group === 'personal').map((d, idx) => (
+          <div className="deck-tabs" role="tablist" aria-label={t('Personal projects', 'Projetos pessoais')}>
+            {deepDives.filter((d) => d.group === 'personal').map((d) => (
+              <button key={d.id} type="button" role="tab" aria-selected={persIdx === 0} className={persIdx === 0 ? 'active' : ''} onClick={() => setPersIdx(0)}>{d.title}</button>
+            ))}
+            {more.map((m, i) => (
+              <button key={m.title} type="button" role="tab" aria-selected={persIdx === i + 1} className={persIdx === i + 1 ? 'active' : ''} onClick={() => setPersIdx(i + 1)}>{m.title}</button>
+            ))}
+          </div>
+          {persIdx === 0 && deepDives.filter((d) => d.group === 'personal').map((d, idx) => (
             <article key={d.id} className={`dive reveal ${idx % 2 ? 'flip' : ''}`}>
               <div className="dive-copy">
                 <p className="eyebrow">{d.kicker}</p>
@@ -499,19 +560,26 @@ export default function App() {
             </article>
           ))}
 
-          <h3 className="lab-head reveal">{t('Lab & elsewhere', 'Laboratório e outros cantos')}</h3>
-          <div className="more-grid">
-            {more.map((m) => (
-              <article key={m.title} className="more-card reveal">
+          {persIdx > 0 && more.filter((_, i) => i === persIdx - 1).map((m) => (
+            <article key={m.title} className="dive slide-card">
+              <div className="dive-copy">
                 <p className="eyebrow">{m.tag}</p>
                 <h3>{m.title}</h3>
-                <p>{m.body}</p>
-                {m.link && <a href={m.link} target="_blank" rel="noreferrer">{t('Open', 'Abrir')} ↗</a>}
-              </article>
-            ))}
+                <p className="dive-lede">{m.body}</p>
+                {m.link && <a className="btn" href={m.link} target="_blank" rel="noreferrer">{t('Open', 'Abrir')} ↗</a>}
+              </div>
+              <div className="visual slide-art" aria-hidden="true"><span>{m.title.slice(0, 1)}</span></div>
+            </article>
+          ))}
+          <div className="deck-nav">
+            <button type="button" disabled={persIdx === 0} onClick={() => setPersIdx(persIdx - 1)}>← {t('Previous project', 'Projeto anterior')}</button>
+            <span>{persIdx + 1} / {more.length + 1}</span>
+            <button type="button" disabled={persIdx >= more.length} onClick={() => setPersIdx(persIdx + 1)}>{t('Next project', 'Próximo projeto')} →</button>
           </div>
         </section>
+        )}
 
+        {view === 'home' && (
         <section id="now" className="section now reveal">
           <p className="eyebrow">{t('Now / next', 'Agora / próximo')}</p>
           <h2>{t('A resume that ', 'Um resume que ')}<em>{t('moves', 'se move')}</em>.</h2>
@@ -540,6 +608,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        )}
 
         <footer id="contact" className="footer reveal">
           <h2>{t('Build something ', 'Vamos construir algo ')}<em>{t('connected', 'conectado')}</em>?</h2>

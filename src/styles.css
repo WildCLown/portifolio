@@ -242,3 +242,36 @@ section[id], footer[id] { scroll-margin-top: 76px; }
 .shot-phone { position: absolute; right: 14px; bottom: 34px; width: 26%; border-radius: 12px; border: 2px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.55); }
 .shot-main figcaption { color: var(--muted); font-size: .85rem; margin-top: .7rem; }
 @media (max-width: 860px) { .edu { grid-template-columns: 1fr; } }
+
+/* routes + decks */
+.nav nav button, .brand { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; padding: 0; }
+.brand { color: var(--text); font-weight: 700; }
+.nav nav button:hover, .nav nav button.active { color: var(--gold); }
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2.5rem 0 1rem; }
+.route-card { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; color: var(--text); cursor: pointer; display: grid; gap: .55rem; font: inherit; transition: border-color .2s, transform .2s; }
+.route-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+.route-card strong { font-size: 1.45rem; }
+.route-card span { color: var(--muted); line-height: 1.5; }
+.route-card .route-num { color: var(--gold); font-weight: 800; letter-spacing: .12em; }
+.route-card em { color: var(--gold); font-style: normal; font-weight: 700; }
+.route-start { color: var(--gold); font-weight: 800; letter-spacing: .08em; margin: 0 0 .4rem 196px; }
+.timeline { position: relative; }
+.timeline::before { content: ''; position: absolute; left: 202px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: linear-gradient(var(--gold), var(--violet)); opacity: .75; }
+.timeline > li { position: relative; border-top: 0; }
+.timeline > li::after { content: ''; position: absolute; left: 196px; top: 1.75rem; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 3px solid var(--gold); }
+.deck-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.6rem 0 .4rem; }
+.deck-tabs button { background: var(--panel); border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: .55rem 1rem; font: inherit; font-weight: 650; cursor: pointer; }
+.deck-tabs button.active { background: var(--gold); border-color: var(--gold); color: #171106; }
+.deck-nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1.4rem; margin-top: 1rem; }
+.deck-nav button { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 999px; padding: .65rem 1.1rem; font: inherit; font-weight: 700; cursor: pointer; }
+.deck-nav button:disabled { opacity: .35; cursor: default; }
+.deck-nav span { color: var(--muted); font-weight: 700; }
+.slide-art { display: grid; place-items: center; min-height: 320px; }
+.slide-art span { font-size: 9rem; font-weight: 900; color: var(--gold); opacity: .9; }
+@media (max-width: 860px) {
+  .routes { grid-template-columns: 1fr; }
+  .route-start { margin-left: 22px; }
+  .timeline::before { left: 7px; }
+  .timeline > li { padding-left: 2rem; }
+  .timeline > li::after { left: 1px; }
+}
