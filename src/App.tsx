@@ -317,7 +317,7 @@ function ProjectStack({ projects, t }: { projects: JobProject[]; t: (en: string,
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('en')
-  const [paused, setPaused] = useState(false)
+  const paused = false
   type View = 'home' | 'work' | 'oss' | 'personal'
   const [view, setView] = useState<View>(() => {
     const h = window.location.hash.replace('#', '')
@@ -419,23 +419,6 @@ export default function App() {
       body: t(
         'A co-op heist game from 2021, rebuilt from scratch: TV holds the house, phones hold the lockpicks. Mini-games on the controller decide how loud the job gets.',
         'Um jogo cooperativo de assalto de 2021, refeito do zero: a TV guarda a casa, os celulares guardam as gazuas. Mini-games no controle decidem o quanto o trabalho fica barulhento.',
-      ),
-    },
-    {
-      title: 'Kanto Idle Journey',
-      tag: t('Live game · Pokeaway', 'Jogo no ar · Pokeaway'),
-      body: t(
-        'Design and engineering work on a living idle RPG: fishing systems, guild wars, HUD and market, with independent review and real staging captures as proof.',
-        'Design e engenharia num idle RPG vivo: sistemas de pesca, guerra de guildas, HUD e mercado, com revisão independente e capturas reais de staging como prova.',
-      ),
-      link: LINKS.pokeaway,
-    },
-    {
-      title: 'Dikastis',
-      tag: t('2020–2021 · 1,000+ users', '2020–2021 · mais de 1.000 usuários'),
-      body: t(
-        'Online judge helping teachers track problem-solving skills, live feedback and hints. Microservices in Java, React, Golang, RabbitMQ and GraphQL.',
-        'Juiz online ajudando professores a acompanhar resolução de problemas, feedback ao vivo e dicas. Microsserviços em Java, React, Golang, RabbitMQ e GraphQL.',
       ),
     },
     {
@@ -550,12 +533,6 @@ export default function App() {
         <div className="nav-actions">
           <button type="button" className="lang" onClick={() => setLang(lang === 'en' ? 'pt' : 'en')} aria-label={t('Switch to Portuguese', 'Switch to English')}>
             {lang === 'en' ? 'PT' : 'EN'}
-          </button>
-          <button type="button" className="motion" onClick={() => setPaused(!paused)} aria-pressed={paused}>
-            {paused ? t('Play motion', 'Retomar movimento') : t('Pause motion', 'Pausar movimento')}
-          </button>
-          <button type="button" className="print" onClick={() => { go('work'); setTimeout(() => window.print(), 60) }}>
-            {t('Print resume', 'Imprimir resume')}
           </button>
         </div>
       </header>
@@ -724,7 +701,7 @@ export default function App() {
           <div className="section-head reveal">
             <p className="eyebrow">{t('Personal projects', 'Projetos pessoais')}</p>
             <h2>{t('Games and things I build ', 'Jogos e coisas que construo ')}<em>{t('for the room', 'para a sala')}</em>.</h2>
-            <p>{t('A room talking through a TV, a heist on the big screen, an idle journey. Same obsession with connection, wearing a costume.', 'Uma sala falando através da TV, um assalto na tela grande, uma jornada idle. A mesma obsessão por conexão, de fantasia.')}</p>
+            <p>{t('A room talking through a TV and a heist on the big screen. Same obsession with connection, wearing a costume.', 'Uma sala falando através da TV e um assalto na tela grande. A mesma obsessão por conexão, de fantasia.')}</p>
           </div>
 
           <div className="deck-tabs" role="tablist" aria-label={t('Personal projects', 'Projetos pessoais')}>
@@ -804,7 +781,7 @@ export default function App() {
 
         <footer id="contact" className="footer reveal">
           <h2>{t('Build something ', 'Vamos construir algo ')}<em>{t('connected', 'conectado')}</em>?</h2>
-          <p>{t('The fastest way to reach me is GitHub. The clown, if you insist, is on stream.', 'O caminho mais rápido até mim é o GitHub. O palhaço, se você insistir, está na live.')}</p>
+          <p>{t('Want my resume? Reach out directly. The clown, if you insist, is on stream.', 'Quer meu resume? Fala direto comigo. O palhaço, se você insistir, está na live.')}</p>
           <div className="cta center">
             <a className="btn primary" href={LINKS.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
             <a className="btn" href={LINKS.github} target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -815,8 +792,7 @@ export default function App() {
             Gabriel Teixeira · São Paulo ·{' '}
             <a href={LINKS.twitch} target="_blank" rel="noreferrer">Twitch</a> ·{' '}
             <a href={LINKS.kick} target="_blank" rel="noreferrer">Kick</a> ·{' '}
-            <a href={LINKS.tiktok} target="_blank" rel="noreferrer">TikTok</a> ·{' '}
-            <a href={LINKS.pokeaway} target="_blank" rel="noreferrer">Pokeaway</a>
+            <a href={LINKS.tiktok} target="_blank" rel="noreferrer">TikTok</a>
           </p>
           <p className="fine">{t('React + Vite. Rebuilt from the old Vue portfolio, December 2026.', 'React + Vite. Reconstruído do antigo portfólio em Vue, dezembro de 2026.')}</p>
         </footer>
