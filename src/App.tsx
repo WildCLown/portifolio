@@ -119,34 +119,20 @@ function ClownVisual({ t, lang }: { t: (en: string, pt: string) => string; lang:
 }
 
 function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
-  const steps = [
-    { k: 'QR', en: 'Scan to join', pt: 'Escaneia e entra' },
-    { k: 'LAN', en: 'Local first', pt: 'Local primeiro' },
-    { k: '↔', en: 'Relay fallback', pt: 'Relay de reserva' },
-    { k: '⟲', en: 'Reconnects in place', pt: 'Reconecta no lugar' },
-  ]
-  const [active, setActive] = useState(0)
   return (
-    <div className="visual framework">
-      <div className="pad" aria-hidden="true">
-        <span className="stick" />
-        <span className="pad-btns"><i /><i /><i /><i /></span>
+    <div className="visual framework-flow" aria-label={t('How joining works', 'Como entrar no jogo')}>
+      <div className="ff-screen">
+        <b>{t('Shared screen', 'Tela compartilhada')}</b>
+        <span className="ff-qr" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /></span>
+        <small>{t('shows a QR code', 'mostra um QR code')}</small>
       </div>
-      <div className="steps" role="tablist" aria-label={t('How joining works', 'Como entrar no jogo')}>
-        {steps.map((s, i) => (
-          <button
-            key={s.k}
-            type="button"
-            role="tab"
-            aria-selected={active === i}
-            className={active === i ? 'active' : ''}
-            onClick={() => setActive(i)}
-          >
-            <b>{s.k}</b>
-            <span>{t(s.en, s.pt)}</span>
-          </button>
-        ))}
+      <div className="ff-arrow" aria-hidden="true">→</div>
+      <div className="ff-phone">
+        <b>{t('Your phone', 'Seu celular')}</b>
+        <span className="ff-pad" aria-hidden="true"><i className="stick" /><i className="btns" /></span>
+        <small>{t('scan, no install, play', 'escaneia, sem instalar, joga')}</small>
       </div>
+      <p className="ff-note">{t('Same Wi-Fi first. If the network fights back, a relay keeps the room playing.', 'Mesma Wi-Fi primeiro. Se a rede atrapalhar, um relay mantém a sala jogando.')}</p>
     </div>
   )
 }
@@ -429,6 +415,7 @@ export default function App() {
         'A persona de palhaço vive na live, não no código. Twitch, Kick e TikTok, sem horário fixo.',
       ),
       link: LINKS.twitch,
+      embed: true,
     },
   ]
 
@@ -737,7 +724,18 @@ export default function App() {
                 <p className="dive-lede">{m.body}</p>
                 {m.link && <a className="btn" href={m.link} target="_blank" rel="noreferrer">{t('Open', 'Abrir')} ↗</a>}
               </div>
-              <div className="visual slide-art" aria-hidden="true"><span>{m.title.slice(0, 1)}</span></div>
+              {'embed' in m && m.embed ? (
+                <div className="visual twitch-embed">
+                  <iframe
+                    src="https://player.twitch.tv/?channel=wildclownbr&parent=wildclown.github.io&muted=true"
+                    title="Twitch wildclownbr"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div className="visual slide-art" aria-hidden="true"><span>{m.title.slice(0, 1)}</span></div>
+              )}
             </article>
           ))}
           <div className="deck-nav">
