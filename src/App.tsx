@@ -150,6 +150,40 @@ function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
   )
 }
 
+
+type JobProject = { title: string; tag: string; body: string }
+
+function ProjectStack({ projects, t }: { projects: JobProject[]; t: (en: string, pt: string) => string }) {
+  const [idx, setIdx] = useState(0)
+  if (projects.length === 0) return null
+  const next = () => setIdx((idx + 1) % projects.length)
+  const prev = () => setIdx((idx - 1 + projects.length) % projects.length)
+  return (
+    <div className="stack-wrap">
+      <div className="card-stack" onClick={next} role="button" tabIndex={0}
+        aria-label={t('Next project card', 'Próximo card de projeto')}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next() } }}>
+        {projects.map((proj, i) => {
+          const depth = (i - idx + projects.length) % projects.length
+          if (depth > 2) return null
+          return (
+            <article key={proj.title} className={`stack-card depth-${depth}`} aria-hidden={depth !== 0}>
+              <p className="eyebrow">{proj.tag}</p>
+              <h4>{proj.title}</h4>
+              {depth === 0 && <p>{proj.body}</p>}
+            </article>
+          )
+        })}
+      </div>
+      <div className="stack-controls">
+        <button type="button" onClick={prev} aria-label={t('Previous', 'Anterior')}>←</button>
+        <span>{idx + 1} / {projects.length} · {t('click the card', 'clica no card')}</span>
+        <button type="button" onClick={next} aria-label={t('Next', 'Próximo')}>→</button>
+      </div>
+    </div>
+  )
+}
+
 /* ---------- page ---------- */
 
 export default function App() {
@@ -342,6 +376,36 @@ export default function App() {
     },
   ]
 
+
+  const jobProjects: JobProject[][] = [
+    [
+      { title: t('Partner builds on Meta platforms', 'Construções de parceiros nas plataformas Meta'), tag: t('Now', 'Agora'), body: t('Partner Engineering in São Paulo after bootcamp in London. Details land here as projects ship.', 'Partner Engineering em São Paulo depois do bootcamp em Londres. Detalhes entram aqui conforme os projetos saem.') },
+    ],
+    [
+      { title: t('Credit funds core', 'Núcleo de fundos de crédito'), tag: 'IORQ', body: t('Buying, settling and renegotiating receivables, connected to banks, the asset registry and fund administrators. Rules full of exceptions, where a small mistake sends money to the wrong place.', 'Compra, liquidação e renegociação de recebíveis, conectado a bancos, registradora e administradoras. Regras cheias de exceção, onde um erro pequeno manda dinheiro para o lugar errado.') },
+      { title: t('Access control service', 'Serviço de controle de acesso'), tag: 'IORQ', body: t('Started the service that decides who can see and do what, with permissions per fund. Other products later moved onto it.', 'Iniciou o serviço que decide quem pode ver e fazer o quê, com permissões por fundo. Outros produtos migraram para ele depois.') },
+      { title: t('Partner message monitoring', 'Monitoramento de mensagens com parceiros'), tag: 'IORQ', body: t('A tool that follows messages exchanged with partners and shows when an answer is late or something has failed.', 'Ferramenta que acompanha as mensagens trocadas com parceiros e mostra quando uma resposta atrasa ou algo falhou.') },
+      { title: t('Splitting the administrator service', 'Divisão do serviço de administradoras'), tag: 'IORQ', body: t('Breaking up a large daily system one fund administrator at a time, in small releases with tests.', 'Quebrando um sistema grande e diário uma administradora por vez, em entregas pequenas com testes.') },
+      { title: t('IORQ × B3 implantation', 'Implantação IORQ × B3'), tag: 'IORQ · B3', body: t('Key role in an implantation project between IORQ and B3, praised publicly by a partner on LinkedIn.', 'Papel fundamental num projeto de implantação entre IORQ e B3, elogiado publicamente por um parceiro no LinkedIn.') },
+      { title: t('Fund manager screens', 'Telas para gestores de fundo'), tag: 'IORQ', body: t('Pages to set up a fund, define loss-provisioning rules and see what changed over time.', 'Páginas para cadastrar fundo, definir regras de provisão de perdas e ver o que mudou ao longo do tempo.') },
+    ],
+    [
+      { title: '3-Domain Secure', tag: t('Led · payments', 'Liderança · pagamentos'), body: t('Designed and led the build of the 3DS system. Chargebacks down 50%, income up 30%, mentoring colleagues through it. It became the most profitable system in the company.', 'Desenhou e liderou a construção do sistema 3DS. Chargebacks 50% menores, receita 30% maior, mentorando colegas. Virou o sistema mais lucrativo da empresa.') },
+      { title: t('Franchisee portal core API', 'API central do portal do franqueado'), tag: 'Acqio', body: t('Automated the data-view process and removed manual work from the team routine.', 'Automatizou o processo de consulta de dados e tirou trabalho manual da rotina do time.') },
+      { title: t('Customer accreditation flow', 'Fluxo de credenciamento de clientes'), tag: 'Acqio', body: t('Document format and size validation, third-party verification APIs and custom rules keeping the database clean.', 'Validação de formato e tamanho de documentos, APIs de verificação de terceiros e regras próprias mantendo o banco limpo.') },
+      { title: t('Metrics with Elasticsearch and Grafana', 'Métricas com Elasticsearch e Grafana'), tag: t('Observability', 'Observabilidade'), body: t('Faster error analysis and robust tools for the sales team.', 'Análise de erros mais rápida e ferramentas robustas para o time de vendas.') },
+    ],
+    [
+      { title: 'ACH Payment API', tag: t('Loans · US', 'Empréstimos · EUA'), body: t('Over 2,000 customers paying loans through the portal instead of email, with messaging integration and retention processes.', 'Mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail, com integração de mensagens e processos de retenção.') },
+      { title: t('Customer risk analysis', 'Análise de risco de clientes'), tag: t('Led', 'Liderança'), body: t('Led the design and build of the risk-analysis integration. Process automation and 25% cost reduction.', 'Liderou o desenho e a construção da integração de análise de risco. Automação de processo e 25% de redução de custo.') },
+    ],
+    [
+      { title: t('Call reconciliation interfaces', 'Interfaces de reconciliação em ligação'), tag: 'Midiavox', body: t('Easy interfaces to reconcile user information while in call, speeding up the support process.', 'Interfaces simples para reconciliar informações do usuário durante a ligação, acelerando o suporte.') },
+      { title: t('Customer deployments', 'Implantações em clientes'), tag: 'Midiavox', body: t('Deploying products into customer systems and guaranteeing they kept working.', 'Implantando produtos nos sistemas dos clientes e garantindo que continuassem funcionando.') },
+      { title: 'Dikastis', tag: t('Same era · 1,000+ users', 'Mesma época · mais de 1.000 usuários'), body: t('Online judge for teachers to track problem-solving, live feedback and hints. Microservices in Java, React, Golang, RabbitMQ and GraphQL, with code sandboxing.', 'Juiz online para professores acompanharem resolução de problemas, feedback ao vivo e dicas. Microsserviços em Java, React, Golang, RabbitMQ e GraphQL, com sandbox de código.') },
+    ],
+  ]
+
   return (
     <div className={paused ? 'motion-off' : ''}>
       <div className="progress" style={{ transform: `scaleX(${progress})` }} />
@@ -442,15 +506,13 @@ export default function App() {
           </div>
           <p className="route-start">{t('● Today', '● Hoje')}</p>
           <ol className="timeline">
-            {timeline.map((item) => (
+            {timeline.map((item, jobIdx) => (
               <li key={item.role} className="reveal">
                 <span className="when">{item.when}</span>
                 <div>
                   <h3>{item.role} <small>· {item.where}</small></h3>
                   <p>{item.body}</p>
-                  {item.bullets.length > 0 && (
-                    <ul className="points">{item.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
-                  )}
+                  <ProjectStack projects={jobProjects[jobIdx] ?? []} t={t} />
                   {item.stack.length > 0 && (
                     <ul className="stack">{item.stack.map((x) => <li key={x}>{x}</li>)}</ul>
                   )}
