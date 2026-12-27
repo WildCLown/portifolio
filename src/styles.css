@@ -420,3 +420,20 @@ h1 { letter-spacing:-.035em; animation: rise .7s ease both; }
 .fan-role { background: var(--red); border-radius:4px; }
 .visual, .viz { background:#111; border-radius:8px; }
 .deck-tabs button.active { background: var(--text); color:#101010; }
+
+/* work page: matte cards, mobile fan becomes swipe row */
+.fan-card { background:#181818; color:var(--text); border:1.5px solid #3a3a3a; box-shadow:0 10px 24px rgba(0,0,0,.45); }
+.fan-card.active { background:#1e1a17; border-color:var(--red); box-shadow:0 16px 32px rgba(0,0,0,.55); }
+.fan-info { background:#151515; border-color:var(--line); border-left:3px solid var(--red); }
+@media (max-width: 640px) {
+  .fan-wrap { max-width:100%; }
+  .card-fan { display:flex; gap:10px; height:auto; overflow-x:auto; padding:14px 2px 18px; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .card-fan::-webkit-scrollbar { display:none; }
+  .fan-card { position:relative; left:auto !important; bottom:auto; flex:0 0 138px; width:138px; height:188px; transform:none !important; scroll-snap-align:start; }
+  .fan-card.active { transform:translateY(-6px) !important; }
+  .fan-info { min-height:0; margin-top:.2rem; padding:1rem; }
+  .fan-result { font-size:1.15rem; }
+}
+main { overflow-x: clip; }
+.timeline > li { min-width: 0; }
+@media (max-width: 640px) { .fan-wrap { width: calc(100vw - 4.5rem); } }
