@@ -6,6 +6,7 @@ const LINKS = {
   github: 'https://github.com/WildCLown',
   bridge: 'https://github.com/WildCLown/agent-realtime-bridge',
   itch: 'https://wildclown.itch.io/what-a-clown-wouldnt-say',
+  framework: 'https://github.com/WildCLown/phone-controller-framework',
   pokeaway: 'https://pokeaway.online',
   linkedin: 'https://www.linkedin.com/in/gabrielteixeirasoares/',
   twitch: 'https://twitch.tv/wildclownbr',
@@ -166,6 +167,7 @@ export default function App() {
   const deepDives = [
     {
       id: 'bridge',
+      group: 'oss',
       kicker: t('Open source · MIT', 'Open source · MIT'),
       title: 'Agent Realtime Bridge',
       lede: t(
@@ -211,24 +213,25 @@ export default function App() {
     },
     {
       id: 'framework',
-      kicker: t('In development · not public yet', 'Em desenvolvimento · ainda não público'),
+      group: 'oss',
+      kicker: t('Open source · MIT · protocol v1', 'Open source · MIT · protocolo v1'),
       title: t('Phone-as-controller framework', 'Framework celular-como-controle'),
       lede: t(
         'Extracting the hard part of couch multiplayer so the next game starts at the fun part.',
         'Extraindo a parte difícil do multiplayer de sofá para o próximo jogo começar na parte divertida.',
       ),
       body: t(
-        'Joining without accounts, input semantics, reconnection, private phone state, relay fallback. Extracting that layer from the clown game into a white-label protocol, shaped by two real consumers: the card game and Stoolit.',
-        'Entrar sem conta, semântica de input, reconexão, estado privado no celular, relay de reserva. Extraindo essa camada do jogo do palhaço para um protocolo white label, moldado por dois consumidores reais: o jogo de cartas e o Stoolit.',
+        'A shared screen and phones as controllers, in the browser: no install, no account. You define screens, actions and colors in a file; the framework handles rooms, joining, rejoining and transport. Extracted from the clown game, shaped by two real consumers: the card game and Stoolit.',
+        'Uma tela compartilhada e celulares como controle, pelo navegador: sem instalar nada e sem conta. Você define telas, ações e cores num arquivo; o framework cuida de sala, entrada, volta e transporte. Extraído do jogo do palhaço, moldado por dois consumidores reais: o jogo de cartas e o Stoolit.',
       ),
       points: [
-        t('Local-first protocol, relay only when needed', 'Protocolo local-first, relay só quando precisa'),
-        t('Rich input: mini-games live on the phone', 'Input rico: mini-games vivem no celular'),
-        t('Accessibility in the contract, with labels required', 'Acessibilidade no contrato, com rótulos obrigatórios'),
+        t('Protocol v1 with fixtures, so any implementation speaks the same language', 'Protocolo v1 com fixtures, para qualquer implementação falar a mesma língua'),
+        t('Python host on the local network today, Kotlin host and relay designed next', 'Host Python na rede local hoje, host Kotlin e relay desenhados como próximos passos'),
+        t('White label by configuration: one poll example, two brands, same code', 'White label por configuração: um exemplo de enquete, duas marcas, mesmo código'),
       ],
-      stack: ['Python host', 'Kotlin', 'Web client', 'LAN + relay'],
-      link: LINKS.github,
-      linkLabel: t('Follow on GitHub', 'Acompanhar no GitHub'),
+      stack: ['Python host', 'Web controller', 'Protocol fixtures', 'LAN first'],
+      link: LINKS.framework,
+      linkLabel: t('Read the code', 'Ver o código'),
       visual: <FrameworkVisual t={t} />,
     },
   ]
@@ -334,8 +337,8 @@ export default function App() {
         <a className="brand" href="#top">Gabriel Teixeira</a>
         <nav aria-label={t('Sections', 'Seções')}>
           <a href="#experience">{t('Experience', 'Trajetória')}</a>
-          <a href="#work">{t('Side projects', 'Projetos paralelos')}</a>
-          <a href="#now">{t('Now', 'Agora')}</a>
+          <a href="#oss">{t('Open source', 'Open source')}</a>
+          <a href="#personal">{t('Personal', 'Pessoais')}</a>
           <a href="#contact">{t('Contact', 'Contato')}</a>
         </nav>
         <div className="nav-actions">
@@ -397,7 +400,7 @@ export default function App() {
 
         <section id="experience" className="section">
           <div className="section-head reveal">
-            <p className="eyebrow">{t('Experience', 'Trajetória')}</p>
+            <p className="eyebrow">{t('Work', 'Trabalho')}</p>
             <h2>{t('Professional first, ', 'Profissional primeiro, ')}<em>{t('kept honest', 'sem enfeite')}</em>.</h2>
           </div>
           <ol className="timeline">
@@ -446,17 +449,17 @@ export default function App() {
           </div>
         </section>
 
-        <section id="work" className="section">
+        <section id="oss" className="section">
           <div className="section-head reveal">
-            <p className="eyebrow">{t('Side projects', 'Projetos paralelos')}</p>
-            <h2>{t('Three systems, one obsession: ', 'Três sistemas, uma obsessão: ')}<em>{t('connection', 'conexão')}</em>.</h2>
-            <p>{t('Agents talking to agents. A room talking through a TV. Phones becoming controllers. Same problem, three shapes.', 'Agentes falando com agentes. Uma sala falando através da TV. Celulares virando controles. O mesmo problema, três formas.')}</p>
+            <p className="eyebrow">{t('Open source', 'Open source')}</p>
+            <h2>{t('Infrastructure other people can ', 'Infraestrutura que outros podem ')}<em>{t('build on', 'usar')}</em>.</h2>
+            <p>{t('Agents talking to agents. Phones becoming controllers. MIT licensed, documented, tested.', 'Agentes falando com agentes. Celulares virando controles. Licença MIT, documentado, testado.')}</p>
           </div>
 
-          {deepDives.map((d, idx) => (
+          {deepDives.filter((d) => d.group === 'oss').map((d, idx) => (
             <article key={d.id} className={`dive reveal ${idx % 2 ? 'flip' : ''}`}>
               <div className="dive-copy">
-                <p className="eyebrow">{String(idx + 1).padStart(2, '0')} · {d.kicker}</p>
+                <p className="eyebrow">{d.kicker}</p>
                 <h3>{d.title}</h3>
                 <p className="dive-lede">{d.lede}</p>
                 <p>{d.body}</p>
@@ -464,6 +467,32 @@ export default function App() {
                   {d.points.map((p) => <li key={p}>{p}</li>)}
                 </ul>
                 <ul className="stack">{d.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+                <a className="btn" href={d.link} target="_blank" rel="noreferrer">{d.linkLabel} ↗</a>
+              </div>
+              {d.visual}
+            </article>
+          ))}
+
+        </section>
+
+        <section id="personal" className="section">
+          <div className="section-head reveal">
+            <p className="eyebrow">{t('Personal projects', 'Projetos pessoais')}</p>
+            <h2>{t('Games and things I build ', 'Jogos e coisas que construo ')}<em>{t('for the room', 'para a sala')}</em>.</h2>
+            <p>{t('A room talking through a TV, a heist on the big screen, an idle journey. Same obsession with connection, wearing a costume.', 'Uma sala falando através da TV, um assalto na tela grande, uma jornada idle. A mesma obsessão por conexão, de fantasia.')}</p>
+          </div>
+
+          {deepDives.filter((d) => d.group === 'personal').map((d, idx) => (
+            <article key={d.id} className={`dive reveal ${idx % 2 ? 'flip' : ''}`}>
+              <div className="dive-copy">
+                <p className="eyebrow">{d.kicker}</p>
+                <h3>{d.title}</h3>
+                <p className="dive-lede">{d.lede}</p>
+                <p>{d.body}</p>
+                <ul className="points">
+                  {d.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <ul className="stack">{d.stack.map((x) => <li key={x}>{x}</li>)}</ul>
                 <a className="btn" href={d.link} target="_blank" rel="noreferrer">{d.linkLabel} ↗</a>
               </div>
               {d.visual}
