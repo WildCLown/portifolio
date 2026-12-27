@@ -138,7 +138,7 @@ function FrameworkVisual({ t }: { t: (en: string, pt: string) => string }) {
 }
 
 
-type JobProject = { title: string; tag: string; body: string; visual?: string }
+type JobProject = { title: string; result: string; role: string; head: string; body: string; caption: string; chips: string[]; visual?: string }
 
 function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string) => string }) {
   const label = (en: string, pt: string) => t(en, pt)
@@ -258,6 +258,38 @@ function ProjectVisual({ kind, t }: { kind?: string; t: (en: string, pt: string)
       </div>
     )
   }
+
+  if (kind && ['core','access','b3','portal','accred','metrics','call','deploy','meta'].includes(kind)) {
+    const scenes: Record<string, [string, string, string]> = {
+      core: [label('Banks', 'Bancos'), label('Credit funds core', 'Núcleo de fundos'), label('Administrators', 'Administradoras')],
+      access: [label('Who asks', 'Quem pede'), label('Permission per fund', 'Permissão por fundo'), label('Allowed or not', 'Pode ou não pode')],
+      b3: ['IORQ', label('Implantation', 'Implantação'), 'B3'],
+      portal: [label('Franchisee', 'Franqueado'), label('Core API', 'API central'), label('Data, no manual work', 'Dados, sem trabalho manual')],
+      accred: [label('Documents', 'Documentos'), label('Validation rules', 'Regras de validação'), label('Clean database', 'Banco limpo')],
+      metrics: [label('Errors', 'Erros'), 'Elasticsearch', 'Grafana'],
+      call: [label('On a call', 'Em ligação'), label('Reconcile on screen', 'Reconcilia na tela'), label('Support moves on', 'Suporte segue')],
+      deploy: [label('Our product', 'Nosso produto'), label('Into their system', 'No sistema do cliente'), label('Still working', 'Segue funcionando')],
+      meta: [label('Partners', 'Parceiros'), label('Meta platforms', 'Plataformas Meta'), label('Building and scaling', 'Construindo e escalando')],
+    }
+    const [a, b, c] = scenes[kind]
+    return (
+      <div className="viz" aria-hidden="true">
+        <div className="viz-scene">
+          <svg viewBox="0 0 520 140" role="img">
+            <rect x="10" y="42" width="130" height="56" rx="12" className="svg-box" />
+            <text x="75" y="75" textAnchor="middle" className="svg-text small">{a}</text>
+            <path d="M146 70 H186" className="svg-line" markerEnd="url(#arrx)" />
+            <rect x="192" y="30" width="136" height="80" rx="14" className="svg-big" />
+            <text x="260" y="75" textAnchor="middle" className="svg-text small">{b}</text>
+            <path d="M334 70 H374" className="svg-line" markerEnd="url(#arrx)" />
+            <rect x="380" y="42" width="130" height="56" rx="12" className="svg-box" />
+            <text x="445" y="75" textAnchor="middle" className="svg-text small">{c}</text>
+            <defs><marker id="arrx" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6 Z" fill="#ffb747" /></marker></defs>
+          </svg>
+        </div>
+      </div>
+    )
+  }
   return null
 }
 
@@ -266,6 +298,20 @@ function ProjectStack({ projects, t }: { projects: JobProject[]; t: (en: string,
   if (projects.length === 0) return null
   const active = projects[idx]
   const mid = (projects.length - 1) / 2
+  if (projects.length === 1) {
+    return (
+      <div className="fan-wrap">
+        <div className="fan-info solo">
+          <div className="fan-top"><span className="fan-result">{active.result}</span><span className="fan-role">{active.role}</span></div>
+          <h4>{active.head}</h4>
+          <p>{active.body}</p>
+          <ProjectVisual kind={active.visual} t={t} />
+          <p className="fan-caption">{active.caption}</p>
+          <ul className="stack fan-chips">{active.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="fan-wrap">
       <div className="card-fan" role="tablist" aria-label={t('Projects', 'Projetos')}>
@@ -290,10 +336,12 @@ function ProjectStack({ projects, t }: { projects: JobProject[]; t: (en: string,
         ))}
       </div>
       <div className="fan-info" key={active.title}>
-        <p className="eyebrow">{active.tag}</p>
-        <h4>{active.title}</h4>
+        <div className="fan-top"><span className="fan-result">{active.result}</span><span className="fan-role">{active.role}</span></div>
+        <h4>{active.head}</h4>
         <p>{active.body}</p>
         <ProjectVisual kind={active.visual} t={t} />
+        <p className="fan-caption">{active.caption}</p>
+        <ul className="stack fan-chips">{active.chips.map((c) => <li key={c}>{c}</li>)}</ul>
       </div>
     </div>
   )
@@ -479,30 +527,30 @@ export default function App() {
 
   const jobProjects: JobProject[][] = [
     [
-      { title: t('Partner builds on Meta platforms', 'Construções de parceiros nas plataformas Meta'), tag: t('Now', 'Agora'), body: t('Partner Engineering in São Paulo after bootcamp in London. Details land here as projects ship.', 'Partner Engineering em São Paulo depois do bootcamp em Londres. Detalhes entram aqui conforme os projetos saem.') },
+      { title: t('Partner builds on Meta platforms', 'Construções de parceiros nas plataformas Meta'), result: t('Now, in São Paulo', 'Agora, em São Paulo'), role: t('Partner Engineer', 'Partner Engineer'), head: t('The current chapter, still being written', 'O capítulo atual, ainda sendo escrito'), body: t('Bootcamp in London, then the São Paulo team. I help partners build and scale on Meta platforms. Details land here as projects ship, not before.', 'Bootcamp em Londres, depois o time de São Paulo. Ajudo parceiros a construir e escalar nas plataformas da Meta. Detalhes entram aqui conforme os projetos saem, não antes.'), caption: t('Partners on one side, platforms on the other, me in the middle.', 'Parceiros de um lado, plataformas do outro, eu no meio.'), chips: ['Meta', 'São Paulo', t('Dec 2026 — now', 'Dez 2026 — agora')], visual: 'meta' },
     ],
     [
-      { title: t('Credit funds core', 'Núcleo de fundos de crédito'), tag: 'IORQ', body: t('Buying, settling and renegotiating receivables, connected to banks, the asset registry and fund administrators. Rules full of exceptions, where a small mistake sends money to the wrong place.', 'Compra, liquidação e renegociação de recebíveis, conectado a bancos, registradora e administradoras. Regras cheias de exceção, onde um erro pequeno manda dinheiro para o lugar errado.') },
-      { title: t('Access control service', 'Serviço de controle de acesso'), tag: 'IORQ', body: t('Started the service that decides who can see and do what, with permissions per fund. Other products later moved onto it.', 'Iniciou o serviço que decide quem pode ver e fazer o quê, com permissões por fundo. Outros produtos migraram para ele depois.') },
-      { title: t('Partner message monitoring', 'Monitoramento de mensagens com parceiros'), tag: 'IORQ', body: t('Send 50 messages to a partner, expect 50 answers back. If one never arrives, the system raises an alert instead of letting it pass silently.', 'Joga 50 mensagens ao parceiro, esperamos 50 respostas. Se uma não é recebida, o sistema consta alerta em vez de deixar passar em silêncio.'), visual: 'monitor' },
-      { title: t('Splitting the administrator service', 'Divisão do serviço de administradoras'), tag: 'IORQ', body: t('One huge service held every administrator, but a new partner only used one of its APIs. It became modular: each administrator its own lambda, so autoscaling is efficient and a new partner spins up only what it uses.', 'Um serviço muito grande e cavalar tinha todas as administradoras, mas um parceiro novo usava só uma das APIs dentro dele. Virou modular: cada administradora sua lambda, possibilitando auto-scale eficiente e parceiro novo subindo só o que usa.'), visual: 'split' },
-      { title: t('IORQ × B3 implantation', 'Implantação IORQ × B3'), tag: 'IORQ · B3', body: t('Key role in an implantation project between IORQ and B3, praised publicly by a partner on LinkedIn.', 'Papel fundamental num projeto de implantação entre IORQ e B3, elogiado publicamente por um parceiro no LinkedIn.') },
-      { title: t('Fund manager screens', 'Telas para gestores de fundo'), tag: 'IORQ', body: t('An investment fund manager: the documents, the parameters, the provisioning rules and the history of what changed, in one place for fund managers.', 'Um gerenciador de fundo de investimento: os documentos, os parâmetros, as regras de provisão e o histórico do que mudou, num lugar só para os gestores.'), visual: 'fund' },
+      { title: t('Credit funds core', 'Núcleo de fundos de crédito'), result: t('Money in the right place', 'Dinheiro no lugar certo'), role: t('Built', 'Construiu'), head: t('Buying, settling and renegotiating receivables', 'Compra, liquidação e renegociação de recebíveis'), body: t('Rules full of exceptions, connected to banks, the asset registry and fund administrators. A small mistake here sends money to the wrong place, so the core had to be exact.', 'Regras cheias de exceção, conectado a bancos, registradora e administradoras. Um erro pequeno aqui manda dinheiro para o lugar errado, então o núcleo precisava ser exato.'), caption: t('Banks and administrators on the edges, the fund core in the middle.', 'Bancos e administradoras nas pontas, o núcleo do fundo no meio.'), chips: ['IORQ', t('Credit funds', 'Fundos de crédito'), 'Backend'], visual: 'core' },
+      { title: t('Access control service', 'Serviço de controle de acesso'), result: t('Adopted by other products', 'Adotado por outros produtos'), role: t('Started', 'Iniciou'), head: t('Permissions per fund, decided in one place', 'Permissões por fundo, decididas num lugar só'), body: t('I started the service that decides who can see and do what, with permissions per fund. Other products later moved onto it instead of reinventing access.', 'Iniciei o serviço que decide quem pode ver e fazer o quê, com permissões por fundo. Outros produtos migraram para ele em vez de reinventar acesso.'), caption: t('Every request asks the same service: can this person, in this fund?', 'Todo pedido pergunta ao mesmo serviço: esta pessoa, neste fundo, pode?'), chips: ['IORQ', t('Access control', 'Controle de acesso')], visual: 'access' },
+      { title: t('Partner message monitoring', 'Monitoramento de mensagens com parceiros'), result: t('1 missing = alert', '1 faltando = alerta'), role: t('Built', 'Construiu'), head: t('No answer disappears in silence', 'Nenhuma resposta some em silêncio'), body: t('Send 50 messages to a partner, expect 50 answers back. If one never arrives, the system raises an alert instead of letting it pass silently.', 'Joga 50 mensagens ao parceiro, esperamos 50 respostas. Se uma não é recebida, o sistema consta alerta em vez de deixar passar em silêncio.'), caption: t('49 green answers, 1 red. That one fires the alert.', '49 respostas verdes, 1 vermelha. É essa que dispara o alerta.'), chips: ['IORQ', t('Observability', 'Observabilidade'), t('Alerts', 'Alertas')], visual: 'monitor' },
+      { title: t('Splitting the administrator service', 'Divisão do serviço de administradoras'), result: t('Each administrator, its own lambda', 'Cada administradora, sua lambda'), role: t('Split', 'Dividiu'), head: t('One huge service became small pieces', 'Um serviço cavalar virou pedaços pequenos'), body: t('A new partner only used one API inside the huge service. It became modular, each administrator its own lambda, so autoscaling is efficient and a new partner spins up only what it uses.', 'Um parceiro novo usava só uma API dentro do serviço cavalar. Virou modular, cada administradora sua lambda, com auto-scale eficiente e parceiro novo subindo só o que usa.'), caption: t('The big block on the left, small lambdas on the right, the new one scaling alone.', 'O blocão à esquerda, lambdas pequenas à direita, a nova escalando sozinha.'), chips: ['IORQ', 'Lambda', 'Autoscaling'], visual: 'split' },
+      { title: t('IORQ × B3 implantation', 'Implantação IORQ × B3'), result: t('Praised publicly on LinkedIn', 'Elogiado publicamente no LinkedIn'), role: t('Key role', 'Papel fundamental'), head: t('An implantation between IORQ and B3', 'Uma implantação entre IORQ e B3'), body: t('Key role in an implantation project between IORQ and B3. A partner said so publicly in a LinkedIn recommendation, which is the kind of proof I like.', 'Papel fundamental num projeto de implantação entre IORQ e B3. Um parceiro disse isso publicamente numa recomendação no LinkedIn, que é o tipo de prova que eu gosto.'), caption: t('Two institutions, one implantation, no room for hand-waving.', 'Duas instituições, uma implantação, sem espaço para improviso.'), chips: ['IORQ', 'B3', 'LinkedIn'], visual: 'b3' },
+      { title: t('Fund manager screens', 'Telas para gestores de fundo'), result: t('One place for the whole fund', 'Um lugar só para o fundo inteiro'), role: t('Built', 'Construiu'), head: t('Documents, parameters and history together', 'Documentos, parâmetros e histórico juntos'), body: t('An investment fund manager for fund managers: the documents, the parameters, the provisioning rules and the history of what changed, without hunting across systems.', 'Um gerenciador de fundo de investimento para gestores: documentos, parâmetros, regras de provisão e histórico do que mudou, sem caçar em vários sistemas.'), caption: t('The fund window: documents, rules and what changed, side by side.', 'A janela do fundo: documentos, regras e o que mudou, lado a lado.'), chips: ['IORQ', t('Fund manager', 'Gestor de fundo')], visual: 'fund' },
     ],
     [
-      { title: '3-Domain Secure', tag: t('Led · payments', 'Liderança · pagamentos'), body: t('You pay in the browser and a pending confirmation appears on your phone to proceed. Designed and led the build: chargebacks down 50%, income up 30%, mentoring colleagues. It became the most profitable system in the company.', 'Você paga no navegador e aparece uma confirmação pendente no celular para prosseguir. Desenhou e liderou a construção: chargebacks 50% menores, receita 30% maior, mentorando colegas. Virou o sistema mais lucrativo da empresa.'), visual: '3ds' },
-      { title: t('Franchisee portal core API', 'API central do portal do franqueado'), tag: 'Acqio', body: t('Automated the data-view process and removed manual work from the team routine.', 'Automatizou o processo de consulta de dados e tirou trabalho manual da rotina do time.') },
-      { title: t('Customer accreditation flow', 'Fluxo de credenciamento de clientes'), tag: 'Acqio', body: t('Document format and size validation, third-party verification APIs and custom rules keeping the database clean.', 'Validação de formato e tamanho de documentos, APIs de verificação de terceiros e regras próprias mantendo o banco limpo.') },
-      { title: t('Metrics with Elasticsearch and Grafana', 'Métricas com Elasticsearch e Grafana'), tag: t('Observability', 'Observabilidade'), body: t('Faster error analysis and robust tools for the sales team.', 'Análise de erros mais rápida e ferramentas robustas para o time de vendas.') },
+      { title: '3-Domain Secure', result: t('Chargebacks −50% · income +30%', 'Chargebacks −50% · receita +30%'), role: t('Led', 'Liderou'), head: t('The most profitable system in the company', 'O sistema mais lucrativo da empresa'), body: t('You pay in the browser and a pending confirmation appears on your phone to proceed. I designed and led the build, mentoring colleagues along the way.', 'Você paga no navegador e aparece uma confirmação pendente no celular para prosseguir. Desenhei e liderei a construção, mentorando colegas no caminho.'), caption: t('PC, phone, PC again. The whole flow in three screens.', 'PC, celular, PC de novo. O fluxo inteiro em três telas.'), chips: ['Kotlin', t('Payments', 'Pagamentos'), t('Mentoring', 'Mentoria')], visual: '3ds' },
+      { title: t('Franchisee portal core API', 'API central do portal do franqueado'), result: t('Manual work, removed', 'Trabalho manual, removido'), role: t('Built', 'Construiu'), head: t('The data view stopped being a chore', 'A consulta de dados parou de ser tarefa manual'), body: t('The core API behind the franchisee portal automated the data-view process and took manual work out of the team routine.', 'A API central do portal do franqueado automatizou o processo de consulta de dados e tirou trabalho manual da rotina do time.'), caption: t('Franchisee asks, core API answers, nobody copies spreadsheets.', 'Franqueado pede, API central responde, ninguém copia planilha.'), chips: ['Acqio', 'API', t('Automation', 'Automação')], visual: 'portal' },
+      { title: t('Customer accreditation flow', 'Fluxo de credenciamento de clientes'), result: t('A clean database', 'Um banco limpo'), role: t('Built', 'Construiu'), head: t('Bad documents stopped at the door', 'Documento ruim parava na porta'), body: t('Document format and size validation, third-party verification APIs and custom rules, so accreditation data arrived clean instead of being fixed later.', 'Validação de formato e tamanho de documentos, APIs de verificação de terceiros e regras próprias, para o credenciamento chegar limpo em vez de ser consertado depois.'), caption: t('Documents in, validation in the middle, clean data out.', 'Documentos entram, validação no meio, dado limpo sai.'), chips: ['Acqio', t('Validation', 'Validação')], visual: 'accred' },
+      { title: t('Metrics with Elasticsearch and Grafana', 'Métricas com Elasticsearch e Grafana'), result: t('Errors found fast', 'Erro achado rápido'), role: t('Built', 'Construiu'), head: t('The sales team stopped waiting', 'O time de vendas parou de esperar'), body: t('Metrics with Elasticsearch and Grafana made error analysis faster and gave the sales team robust tools they could use without calling engineering.', 'Métricas com Elasticsearch e Grafana deixaram a análise de erros mais rápida e deram ao time de vendas ferramentas robustas para usar sem chamar a engenharia.'), caption: t('Errors in, Elasticsearch in the middle, Grafana where people look.', 'Erros entram, Elasticsearch no meio, Grafana onde as pessoas olham.'), chips: ['Elasticsearch', 'Grafana', t('Observability', 'Observabilidade')], visual: 'metrics' },
     ],
     [
-      { title: 'ACH Payment API', tag: t('Loans · US', 'Empréstimos · EUA'), body: t('Over 2,000 customers paying loans through the portal instead of email, with messaging integration and retention processes.', 'Mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail, com integração de mensagens e processos de retenção.'), visual: 'ach' },
-      { title: t('Customer risk analysis', 'Análise de risco de clientes'), tag: t('Led', 'Liderança'), body: t('Led the design and build of the risk-analysis integration. Process automation and 25% cost reduction.', 'Liderou o desenho e a construção da integração de análise de risco. Automação de processo e 25% de redução de custo.'), visual: 'risk' },
+      { title: 'ACH Payment API', result: t('2,000+ customers on the portal', 'Mais de 2.000 clientes no portal'), role: t('Built', 'Construiu'), head: t('Loan payments left the inbox', 'Pagamento de empréstimo saiu do e-mail'), body: t('Over 2,000 customers paying loans through the portal instead of email, with messaging integration and retention processes around it.', 'Mais de 2.000 clientes pagando empréstimos pelo portal em vez de e-mail, com integração de mensagens e processos de retenção ao redor.'), caption: t('Portal, ACH debit, loan paid. No email thread anywhere.', 'Portal, débito ACH, empréstimo pago. Nenhum fio de e-mail no caminho.'), chips: ['Ruby on Rails', 'ACH', t('Loans, US', 'Empréstimos, EUA')], visual: 'ach' },
+      { title: t('Customer risk analysis', 'Análise de risco de clientes'), result: t('Cost −25%', 'Custo −25%'), role: t('Led', 'Liderou'), head: t('Risk analysis, automated', 'Análise de risco, automatizada'), body: t('I led the design and build of the risk-analysis integration. Process automation cut the cost by a quarter.', 'Liderei o desenho e a construção da integração de análise de risco. A automação do processo cortou o custo em um quarto.'), caption: t('Application in, automated analysis, a quarter less cost out.', 'Solicitação entra, análise automatizada, um quarto a menos de custo sai.'), chips: ['SNBNY', t('Risk', 'Risco'), t('Automation', 'Automação')], visual: 'risk' },
     ],
     [
-      { title: t('Call reconciliation interfaces', 'Interfaces de reconciliação em ligação'), tag: 'Midiavox', body: t('Easy interfaces to reconcile user information while in call, speeding up the support process.', 'Interfaces simples para reconciliar informações do usuário durante a ligação, acelerando o suporte.') },
-      { title: t('Customer deployments', 'Implantações em clientes'), tag: 'Midiavox', body: t('Deploying products into customer systems and guaranteeing they kept working.', 'Implantando produtos nos sistemas dos clientes e garantindo que continuassem funcionando.') },
-      { title: 'MailSignature', tag: 'Midiavox', body: t('One form generates the email signature and shows it right in the browser, ready to carry into Edge or Thunderbird. The concept: nobody edits HTML by hand to sign an email.', 'Um formulário gera a assinatura de e-mail e mostra direto no navegador, pronta para levar ao Edge ou ao Thunderbird. O conceito: ninguém edita HTML na mão para assinar um e-mail.'), visual: 'mail' },
+      { title: t('Call reconciliation interfaces', 'Interfaces de reconciliação em ligação'), result: t('Support, faster', 'Suporte, mais rápido'), role: t('Built', 'Construiu'), head: t('Reconciling while the customer is on the line', 'Reconciliar com o cliente na linha'), body: t('Easy interfaces to reconcile user information while in call, so support solved it during the conversation instead of after it.', 'Interfaces simples para reconciliar informações do usuário durante a ligação, para o suporte resolver na conversa, não depois dela.'), caption: t('Call on one side, reconciled screen in the middle, support moves on.', 'Ligação de um lado, tela reconciliada no meio, suporte segue.'), chips: ['Midiavox', 'Frontend'], visual: 'call' },
+      { title: t('Customer deployments', 'Implantações em clientes'), result: t('It kept working there', 'Continuou funcionando lá'), role: t('Deployed', 'Implantou'), head: t('Products living inside customer systems', 'Produtos vivendo dentro dos sistemas dos clientes'), body: t('Deploying products into customer systems and guaranteeing they kept working after the handover, not just on demo day.', 'Implantando produtos nos sistemas dos clientes e garantindo que continuassem funcionando depois da entrega, não só no dia da demo.'), caption: t('Our product, into their system, still working after.', 'Nosso produto, no sistema deles, funcionando depois.'), chips: ['Midiavox', t('Deployments', 'Implantações')], visual: 'deploy' },
+      { title: 'MailSignature', result: t('No hand-edited HTML', 'Nada de HTML na mão'), role: t('Built', 'Construiu'), head: t('One form, signature ready', 'Um formulário, assinatura pronta'), body: t('One form generates the email signature and shows it right in the browser, ready to carry into Edge or Thunderbird. Nobody edits HTML by hand to sign an email.', 'Um formulário gera a assinatura de e-mail e mostra direto no navegador, pronta para levar ao Edge ou ao Thunderbird. Ninguém edita HTML na mão para assinar um e-mail.'), caption: t('Form, preview in the browser, paste into Edge or Thunderbird.', 'Formulário, prévia no navegador, cola no Edge ou no Thunderbird.'), chips: ['Midiavox', 'Edge', 'Thunderbird'], visual: 'mail' },
     ],
   ]
 

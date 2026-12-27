@@ -384,3 +384,10 @@ html, body { overflow-x: clip; }
 .ff-pad .btns { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 50% 20%, var(--red) 18%, transparent 19%), radial-gradient(circle at 80% 50%, var(--gold) 18%, transparent 19%), radial-gradient(circle at 50% 80%, #3ecf8e 18%, transparent 19%), radial-gradient(circle at 20% 50%, var(--violet) 18%, transparent 19%); }
 .ff-arrow { font-size: 28px; color: var(--gold); }
 .ff-note { grid-column: 1 / -1; text-align: center; color: var(--muted); margin: 0; }
+.fan-info { background: linear-gradient(165deg, #171724, #12121e); border: 1px solid #33304d; border-left: 3px solid #e0484f; min-height: 340px; }
+.fan-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fan-result { font-size: 1.35rem; font-weight: 850; color: var(--gold); line-height: 1.15; }
+.fan-role { background: #e0484f; color: #fff; font-size: .72rem; font-weight: 750; padding: .28rem .7rem; border-radius: 999px; white-space: nowrap; }
+.fan-info h4 { margin: .55rem 0 .4rem; }
+.fan-caption { color: var(--muted); font-size: .82rem; text-align: center; margin: .5rem 0 0; }
+.fan-chips { margin-top: .8rem; }
